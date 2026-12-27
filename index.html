@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>School Compass｜選校指標×校系對決</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #dfe4ec;
+      --ink: #1b2230;
+      --ink-muted: #5c6678;
+      --primary: #1a4b84;
+      --primary-soft: #e7f0fb;
+      --accent: #d45531;
+      --accent-soft: #fcece7;
+      --pub: #1a4b84;
+      --pub-bg: #e7f0fb;
+      --pri: #7c3aed;
+      --pri-bg: #f3ecfe;
+      --mil: #166534;
+      --mil-bg: #e7f6ec;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --shadow-sm: 0 2px 8px rgba(27, 34, 48, 0.06);
+      --shadow-md: 0 10px 30px rgba(27, 34, 48, 0.09);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d5dce7 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 750px; margin: 0 auto; padding: 16px 14px 64px; transition: max-width 0.25s ease; }
+    .container.wide { max-width: 1160px; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+
+    .brand-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      color: var(--primary); box-shadow: var(--shadow-sm); user-select: none;
+    }
+
+    .btn {
+      appearance: none; border: 1px solid transparent; border-radius: 12px;
+      padding: 10px 16px; font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(26, 75, 132, 0.24); }
+    .btn-primary:hover { background: #133966; }
+    .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(212, 85, 49, 0.25); }
+    .btn-accent:hover { background: #b94422; }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); box-shadow: var(--shadow-sm); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--ink-muted); padding: 6px 10px; font-size: 13px; }
+    .btn-ghost:hover { background: rgba(0,0,0,0.05); color: var(--ink); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .btn-lg { width: 100%; padding: 14px 20px; font-size: 16px; border-radius: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-md); margin-bottom: 16px;
+    }
+    .card-soft {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: clamp(22px, 4.5vw, 28px); line-height: 1.25; font-weight: 800; }
+    h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+    h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+
+    .sub-en { display: block; font-size: 12.5px; font-weight: 700; color: var(--primary); letter-spacing: 0.3px; margin-bottom: 2px; }
+    .muted { color: var(--ink-muted); font-size: 13px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .field input, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: #fff; font-family: inherit; font-size: 15px; color: var(--ink);
+    }
+    .field input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    /* Quiz Stage */
+    .quiz-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .round-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800;
+      color: var(--primary); background: var(--primary-soft); padding: 4px 11px; border-radius: 999px;
+    }
+    .round-badge.stage2 { color: #9a3412; background: var(--accent-soft); }
+
+    .timer-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-weight: 800; font-size: 14px; background: var(--primary-soft); color: var(--primary);
+    }
+    .timer-badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .timer-badge.urgent { background: var(--danger-bg); color: var(--danger); animation: pulseUrgent 0.7s infinite alternate; }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.25); }
+      to { transform: scale(1.03); box-shadow: 0 0 0 8px rgba(185, 28, 28, 0); }
+    }
+
+    .progress-track { width: 100%; height: 8px; background: #e5e8ef; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+    .timer-bar-track { width: 100%; height: 6px; background: #eef1f5; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .timer-bar-fill { height: 100%; width: 100%; background: var(--primary); transition: width 0.1s linear; }
+    .timer-bar-fill.warn { background: #d97706; }
+    .timer-bar-fill.urgent { background: var(--danger); }
+
+    .urge-banner {
+      display: none; background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5;
+      border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 800; text-align: center;
+      margin-bottom: 12px; animation: pulseUrgent 0.65s infinite alternate;
+    }
+    .urge-banner.show { display: block; }
+
+    .q-prompt-box { padding: 4px 2px 14px; border-bottom: 1px dashed var(--border); margin-bottom: 14px; }
+    .q-prompt-en { font-size: clamp(16px, 3.6vw, 18.5px); font-weight: 800; color: var(--ink); margin-bottom: 4px; line-height: 1.38; }
+    .q-prompt-zh { font-size: clamp(14.5px, 3.4vw, 16.5px); font-weight: 600; color: var(--ink-muted); line-height: 1.48; }
+
+    .choice-stack { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    .value-card {
+      text-align: left; width: 100%; background: #fff; border: 2px solid var(--border);
+      border-radius: 14px; padding: 15px 16px; cursor: pointer; display: flex; align-items: flex-start; gap: 12px;
+      transition: border-color 0.14s ease, transform 0.1s ease, background-color 0.14s ease;
+    }
+    .value-card:hover { border-color: var(--primary); background: #f9fbff; }
+    .value-card:active { transform: scale(0.985); background: var(--primary-soft); border-color: var(--primary); }
+    .choice-key {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px;
+      background: var(--primary-soft); color: var(--primary); font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .choice-en { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .choice-zh { font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+
+    .school-card {
+      text-align: left; width: 100%; background: #fff; border: 2px solid var(--border);
+      border-radius: 15px; padding: 15px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 5px;
+      transition: border-color 0.14s ease, transform 0.1s ease, background-color 0.14s ease;
+    }
+    .school-card:hover { border-color: var(--primary); background: #f9fbff; }
+    .school-card:active { transform: scale(0.985); background: var(--primary-soft); border-color: var(--primary); }
+    .school-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .tag-PUB { background: var(--pub-bg); color: var(--pub); }
+    .tag-PRI { background: var(--pri-bg); color: var(--pri); }
+    .tag-MIL { background: var(--mil-bg); color: var(--mil); }
+    .tag-neutral { background: #eef1f5; color: #475569; }
+
+    .school-title-zh { font-size: 18px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+    .school-title-en { font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .school-dept { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .school-meta { font-size: 12.5px; color: var(--ink-muted); }
+    .vs-divider { text-align: center; font-size: 12px; font-weight: 900; color: var(--ink-muted); letter-spacing: 2px; margin: -2px 0; }
+
+    /* Report */
+    .report-hero {
+      background: linear-gradient(135deg, #1a4b84 0%, #2768b0 100%);
+      color: #fff; border-radius: var(--radius); padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow-md);
+    }
+    .report-hero .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .report-hero h2 { color: #fff; font-size: 21px; margin: 0 0 6px; }
+
+    .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .podium-card { border: 1.5px solid var(--border); border-radius: 13px; padding: 13px 15px; background: var(--surface-soft); }
+    .podium-card.champion { border-color: #eab308; background: #fefce8; }
+    .podium-card.runner { border-color: #94a3b8; background: #f8fafc; }
+
+    /* Spectrum Rows for 5 Pure Indicators */
+    .ind-row { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+    .ind-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .ind-title { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .ind-pill { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-weight: 700; white-space: nowrap; }
+    .spectrum-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #e6e9ef; margin: 6px 0; }
+    .spectrum-left { background: #1a4b84; }
+    .spectrum-right { background: #d45531; }
+    .ind-ends { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); gap: 8px; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .bar-head span:last-child { flex-shrink: 0; white-space: nowrap; }
+    .bar-track { height: 10px; background: #e8ebf1; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .notice-box { border-radius: 12px; padding: 13px 15px; font-size: 13.5px; margin-bottom: 12px; border: 1px solid transparent; }
+    .notice-warn { background: var(--warn-bg); border-color: #fcd34d; color: #78350f; }
+    .notice-info { background: var(--primary-soft); border-color: #bfd7f5; color: #133966; }
+    .notice-ok { background: var(--ok-bg); border-color: #bbf7d0; color: #14532d; }
+    .notice-danger { background: var(--danger-bg); border-color: #fecaca; color: #7f1d1d; }
+
+    .token-box {
+      width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; background: #f2f4f8; border: 1.5px dashed #b9c2d0; border-radius: 10px; padding: 10px; color: #242b38; resize: none;
+    }
+
+    /* Teacher Dashboard */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink-muted);
+      padding: 7px 13px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-tile { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .stat-tile .num { font-size: 24px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .stat-tile .lbl { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #eef0f4; text-align: left; white-space: nowrap; }
+    th { background: #f4f6fa; font-weight: 800; position: sticky; top: 0; }
+    tr:hover td { background: #f9fbff; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 20, 30, 0.55); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 16px; max-width: 720px; width: 100%;
+      max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="appContainer" class="container">
+    <!-- Top Bar (No visible teacher button for students) -->
+    <div class="topbar">
+      <div class="brand-pill" id="brandPill">
+        <span>🧭</span>
+        <span>School Compass｜選校指標×校系對決</span>
+      </div>
+      <div>
+        <button id="btnStudentHome" class="btn btn-ghost hidden" type="button">← 返回測驗 Student</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: INTRO -->
+    <section id="viewIntro">
+      <div class="card">
+        <span class="sub-en">DECISION INDICATORS + REAL UNIVERSITIES ARENA</span>
+        <h1>看清你的選校指標，再迎戰真實校系對決！<span style="display:block;font-size:15px;font-weight:700;color:var(--ink-muted);margin-top:4px;">Clarify Your Priorities, Then Battle Real Universities</span></h1>
+
+        <div class="card-soft" style="margin: 14px 0;">
+          <h3 style="margin-bottom: 6px;">⏱️ 作答規則 Quick Rules</h3>
+          <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-muted);">
+            <li><strong>免 Google 登入 / No Login Needed</strong>：直接輸入班級、座號、姓名即可開始。Enter your class, seat &amp; name to start.</li>
+            <li><strong>每題限時 10 秒 / 10s Timer</strong>：憑直覺點選 A 或 B（超時將閃爍催促快選）。Pick A or B intuitively—timeout flashes a reminder.</li>
+            <li><strong>兩階段 30 題 / 2-Stage 30 Items</strong>：前 10 題「選校指標」＋後 20 場「校系對決」。10 priority items + 20 school matchups.</li>
+            <li><strong>最後務必按繳交鍵 / Submit at the End</strong>：完成第 30 題後，請務必於結果頁按下「<strong>📤 確認繳交給老師 / Submit Result</strong>」按鈕。</li>
+          </ul>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="inpClass">班級 Class <span style="color:var(--danger);">*</span></label>
+            <input id="inpClass" type="text" placeholder="例：AE or IT" maxlength="20" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="inpSeat">座號 Seat No. <span style="color:var(--danger);">*</span></label>
+            <input id="inpSeat" type="number" min="1" max="60" placeholder="例：7 / e.g. 7" inputmode="numeric" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="inpName">姓名或暱稱 Name / Nickname <span style="color:var(--danger);">*</span></label>
+            <input id="inpName" type="text" placeholder="請輸入姓名 / Enter your name" maxlength="30" autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="introError" class="notice-box notice-danger hidden"></div>
+
+        <button id="btnStartQuiz" class="btn btn-primary btn-lg" type="button">
+          🚀 開始 30 題探索與校系對決 / Start Quiz
+        </button>
+
+        <p class="muted" style="text-align: center; margin-top: 12px; font-size: 12px;">
+          ⚠️ 校系名稱與招生簡章每年調整，本測驗僅供探索參考。For exploration reference only; verify annual official rules.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ STAGE (STAGE 1 VALUES + STAGE 2 SCHOOL BRACKET) -->
+    <section id="viewQuiz" class="hidden">
+      <div class="card">
+        <div class="quiz-hud">
+          <div class="round-badge" id="roundBadgeText">Stage 1 · 選校指標 1/10</div>
+          <div class="timer-badge" id="timerBadge">⏱️ <span id="timerSec">10</span>s</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 3.3%;"></div></div>
+        <div class="timer-bar-track"><div class="timer-bar-fill" id="timerBarFill" style="width: 100%;"></div></div>
+
+        <div id="urgeBanner" class="urge-banner">
+          ⚡ Time's up! Go with your gut! ／ 時間到，憑直覺快選！
+        </div>
+
+        <div id="lastQReminder" class="notice-box notice-warn hidden" style="margin-bottom: 12px; font-weight: 700;">
+          🏁 Final Match (30/30)! Remember to click "📤 Submit Result" on the next page! ／ 這是最後一場總決賽（30/30）！選完後記得按下結果頁的「📤 確認繳交給老師」鍵！
+        </div>
+
+        <!-- Stage 1 Container -->
+        <div id="stage1Box">
+          <div class="q-prompt-box">
+            <div class="q-prompt-en" id="vPromptEn"></div>
+            <div class="q-prompt-zh" id="vPromptZh"></div>
+          </div>
+          <div class="choice-stack">
+            <button id="btnValA" class="value-card" type="button">
+              <span class="choice-key">A</span>
+              <div>
+                <div class="choice-en" id="valAEn"></div>
+                <div class="choice-zh" id="valAZh"></div>
+              </div>
+            </button>
+            <button id="btnValB" class="value-card" type="button">
+              <span class="choice-key">B</span>
+              <div>
+                <div class="choice-en" id="valBEn"></div>
+                <div class="choice-zh" id="valBZh"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 2 Container -->
+        <div id="stage2Box" class="hidden">
+          <div class="q-prompt-box" style="text-align:center; padding-bottom:10px;">
+            <div class="q-prompt-en">If both admitted you today, which one advances?</div>
+            <div class="q-prompt-zh">如果這兩個真實校系同時錄取你，直覺你想選哪一個晉級？</div>
+          </div>
+          <div class="choice-stack">
+            <button id="btnSchA" class="school-card" type="button">
+              <div class="school-badges" id="badgesA"></div>
+              <div class="school-title-zh" id="schoolAZh"></div>
+              <div class="school-dept" id="deptAZh"></div>
+              <div class="school-title-en" id="schoolAEn"></div>
+              <div class="school-meta" id="metaA"></div>
+            </button>
+            <div class="vs-divider">— VS —</div>
+            <button id="btnSchB" class="school-card" type="button">
+              <div class="school-badges" id="badgesB"></div>
+              <div class="school-title-zh" id="schoolBZh"></div>
+              <div class="school-dept" id="deptBZh"></div>
+              <div class="school-title-en" id="schoolBEn"></div>
+              <div class="school-meta" id="metaB"></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="muted" style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 12px;">
+          <span id="quizIdentityLabel"></span>
+          <span id="quizModeHint">直覺二選一・無標準答案</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REPORT -->
+    <section id="viewReport" class="hidden">
+      <div class="report-hero">
+        <div class="badge" id="reportStudentBadge">應英二甲｜7號</div>
+        <h2 id="reportHeadline">你的選校指標與冠軍校系出爐了！</h2>
+        <p id="reportSummaryText" style="margin: 0; font-size: 14px; opacity: 0.94;"></p>
+      </div>
+
+      <!-- Explicit Submit Card -->
+      <div class="card" id="submitCard" style="border: 2px solid var(--accent);">
+        <h2>📤 最後一步：按下繳交鍵給老師 / Final Step: Submit</h2>
+        <div id="submitActionReminder" class="notice-box notice-warn" style="font-weight: 700;">
+          ⏳ <strong>Not submitted yet! / 尚未按下繳交鍵！</strong>請點擊下方按鈕完成送出並複製交回碼。Click below to submit &amp; copy your result code.
+        </div>
+        <div id="cloudSubmitStatus" class="notice-box notice-info"></div>
+        <p class="muted" style="margin: 0 0 8px;">
+          按下按鈕將複製「完整交回訊息」（若老師指定貼回 Classroom 或班群，請直接貼上送出） / Click below to copy your submission code:
+        </p>
+        <textarea id="submissionTextOut" class="token-box" rows="4" readonly></textarea>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+          <button id="btnConfirmSubmit" class="btn btn-accent btn-lg" type="button">📤 確認繳交給老師（送出並複製交回碼） / Submit Result</button>
+          <button id="btnRetryCloud" class="btn btn-outline hidden" type="button">☁️ 重新傳送 / Retry Cloud</button>
+          <button id="btnRetakeQuiz" class="btn btn-ghost" type="button">🔄 重新探索 / Try Again</button>
+        </div>
+        <div id="copyFeedback" class="muted" style="margin-top: 8px; color: var(--ok); font-weight: 700;"></div>
+      </div>
+
+      <!-- Stage 1: 5 Pure Indicators -->
+      <div class="card">
+        <span class="sub-en">STAGE 1 · FIVE UNCONFOUNDED DECISION INDICATORS</span>
+        <h2>🧭 你的 5 大純選校價值觀指標 / 5 Decision Indicators</h2>
+        <div id="indicatorsContainer"></div>
+        <div id="contrastBox" style="margin-top: 12px;"></div>
+      </div>
+
+      <!-- Stage 2: Top 4 Bracket Schools -->
+      <div class="card">
+        <span class="sub-en">STAGE 2 · TOURNAMENT FINALISTS (FROM 112-SCHOOL POOL)</span>
+        <h2>🏆 你的真實校系對決冠軍榜 / Top 4 Finalists</h2>
+        <div id="podiumContainer" class="podium-grid"></div>
+      </div>
+
+      <!-- Admission Advisories -->
+      <div class="card">
+        <span class="sub-en">ADMISSION ROUTES &amp; CROSS-EXAM REMINDERS</span>
+        <h2>升學管道與備考提醒 / Admission Routes</h2>
+        <div id="admissionAdviceWrap"></div>
+        <div class="notice-box notice-warn" style="margin-top: 12px; margin-bottom: 0;">
+          <strong>⚠️ 官方簡章再查證 / Verify Official Guidelines：</strong>
+          四技二專統測群別採計（含 116 學年度考科自主選考制度）、國防大學／三軍官校／陸專、中央警察大學（僅採學測）與警專（獨立招生筆試）規定<strong>每年皆可能調整</strong>，報考前務必查證<strong>當年度最新官方簡章</strong>。Rules &amp; test subjects change annually—always verify the latest official admission guides.
+        </div>
+      </div>
+
+      <div class="notice-box notice-warn">
+        <strong>📌 聲明警語 / Disclaimer：</strong>本檢測結果僅供升學探索與師生輔導討論參考，不代表錄取落點或最終志願定論。For exploration reference only.
+      </div>
+    </section>
+
+    <!-- VIEW 4: TEACHER DASHBOARD -->
+    <section id="viewTeacher" class="hidden">
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <span class="sub-en">TEACHER ANALYTICS &amp; BULK IMPORTER (112 SCHOOLS + 5 INDICATORS)</span>
+            <h1 style="margin: 0; font-size: 22px;">👩‍🏫 導師選校指標與 112 校系分析台</h1>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button id="btnExportCsv" class="btn btn-primary" type="button">📥 匯出全班 CSV</button>
+            <button id="btnLoadDemoData" class="btn btn-outline" type="button">🧪 載入示範樣本</button>
+            <button id="btnClearLocal" class="btn btn-danger" type="button">🗑️ 清空本機紀錄</button>
+          </div>
+        </div>
+
+        <div class="tabs" id="teacherTabs">
+          <button class="tab-btn active" data-tab="import" type="button">1. 批量匯入與合併</button>
+          <button class="tab-btn" data-tab="overview" type="button">2. 五指標統計與熱門校系</button>
+          <button class="tab-btn" data-tab="watch" type="button">3. 分流與反差關注名單</button>
+          <button class="tab-btn" data-tab="students" type="button">4. 個別學生明細</button>
+          <button class="tab-btn" data-tab="catalog" type="button">5. 112 校系總庫檢視</button>
+          <button class="tab-btn" data-tab="settings" type="button">⚙️ GAS 雲端與設定</button>
+        </div>
+
+        <!-- TAB 1 -->
+        <div id="tab-import" class="teacher-pane">
+          <h2>📋 批量貼上學生交回文字（容忍前後雜字、去重與驗證）</h2>
+          <p class="muted" style="margin: 0 0 10px;">
+            貼入全班回覆（支援 <code>[[AESCHOOL_V2|...|...]]</code>），自動忽略聊天雜字、驗證 CRC32 校驗碼、依「班級＋座號」去重並與本機紀錄合併。
+          </p>
+          <textarea id="bulkImportText" rows="7" placeholder="貼上整串含 [[AESCHOOL_V2|...|...]] 的學生交回訊息..."></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+            <button id="btnParseImport" class="btn btn-primary" type="button">⚡ 解析驗證並合併至本機紀錄</button>
+            <button id="btnSyncGasPull" class="btn btn-outline" type="button">☁️ 從 GAS 試算表拉取合併</button>
+            <button id="btnSyncGasPush" class="btn btn-outline" type="button">☁️ 將本機紀錄補寫回 GAS</button>
+          </div>
+          <div id="importReportBox" style="margin-top: 12px;"></div>
+        </div>
+
+        <!-- TAB 2 -->
+        <div id="tab-overview" class="teacher-pane hidden">
+          <div class="stat-grid" id="teacherStatGrid"></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+            <div class="card-soft">
+              <h3>🧭 全班 5 大選校指標平均傾向</h3>
+              <div id="classIndicatorsSummary"></div>
+            </div>
+            <div class="card-soft">
+              <h3>🏆 全班 Top 12 入圍四強校系榜</h3>
+              <div id="topSchoolsLeaderboard"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3 -->
+        <div id="tab-watch" class="teacher-pane hidden">
+          <h2>🔍 分流輔導與「價值觀 vs 校系反差」關注名單</h2>
+          <div class="tabs" id="watchFilterTabs" style="border-bottom: none; padding-bottom: 4px;">
+            <button class="tab-btn active" data-watch="CONTRAST" type="button">⚡ 價值觀與選校反差</button>
+            <button class="tab-btn" data-watch="MIL" type="button">🎖️ 軍警／公費安定派</button>
+            <button class="tab-btn" data-watch="BUS_TOOL" type="button">📊 英文當工具／跨考派</button>
+            <button class="tab-btn" data-watch="NEAR_HOME" type="button">🏠 偏好近家省費</button>
+            <button class="tab-btn" data-watch="ACAD" type="button">🎓 學術深造導向</button>
+          </div>
+          <div id="watchlistContainer"></div>
+        </div>
+
+        <!-- TAB 4 -->
+        <div id="tab-students" class="teacher-pane hidden">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <input id="studentSearch" type="text" placeholder="搜尋班級、座號或姓名..." style="max-width: 280px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--border);" />
+            <div class="muted" id="studentCountLabel">目前共 0 筆紀錄</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>班級</th>
+                  <th>座號</th>
+                  <th>姓名</th>
+                  <th>冠軍校系 #1</th>
+                  <th>亞軍校系 #2</th>
+                  <th>英文定位</th>
+                  <th>離家距離</th>
+                  <th>就業/深造</th>
+                  <th>公費/自由</th>
+                  <th>備考風險</th>
+                  <th>反差</th>
+                  <th>均秒(超時)</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 5: 112 SCHOOLS CATALOG -->
+        <div id="tab-catalog" class="teacher-pane hidden">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <input id="catalogSearch" type="text" placeholder="搜尋校名、科系、地區或管道..." style="max-width:300px; padding:9px 12px; border-radius:10px; border:1.5px solid var(--border);" />
+            <div class="muted" id="catalogCountLabel"></div>
+          </div>
+          <div class="table-wrap" style="max-height:460px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>學校名稱</th><th>科系名稱</th><th>體制</th><th>領域</th><th>地區</th><th>招生管道提醒</th></tr>
+              </thead>
+              <tbody id="catalogTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 6 -->
+        <div id="tab-settings" class="teacher-pane hidden">
+          <h2>⚙️ GAS 試算表串接與設定</h2>
+          <div class="form-grid">
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="cfgGasUrl">GAS Web App URL（選填）</label>
+              <input id="cfgGasUrl" type="url" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+            </div>
+            <div class="field">
+              <label for="cfgTeacherPin">老師區 PIN 碼（預設 2026）</label>
+              <input id="cfgTeacherPin" type="text" maxlength="16" placeholder="2026" />
+            </div>
+            <div class="field">
+              <label for="cfgDefaultClass">預設班級快捷帶入（選填）</label>
+              <input id="cfgDefaultClass" type="text" maxlength="20" placeholder="例：應英二甲" />
+            </div>
+          </div>
+          <button id="btnSaveSettings" class="btn btn-primary" type="button">💾 儲存設定 Save Settings</button>
+          <div id="settingsStatus" class="muted" style="margin-top: 8px;"></div>
+        </div>
+      </div>
+
+      <div class="notice-box notice-warn">
+        <strong>📌 教師端提醒：</strong>112 所校系庫涵蓋北中南離島及國私軍警，但各地區校系招收外語群／商管群名額與採計每年調整，正式輔導志願時請依當年度簡章複查。
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: STUDENT DETAIL -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 id="modalTitle" style="margin:0;">學生詳細報告</h2>
+        <button id="btnCloseModal" class="btn btn-ghost" type="button">✕ 關閉</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PIN LOCK -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 400px;">
+      <h2 style="margin-top:0;">🔐 進入老師區 Teacher Mode</h2>
+      <p class="muted">請輸入老師 PIN 碼（預設 <code>2026</code>）：</p>
+      <div class="field" style="margin-bottom: 12px;">
+        <input id="inpPinCheck" type="password" placeholder="輸入 PIN 碼" inputmode="numeric" />
+      </div>
+      <div id="pinError" class="notice-box notice-danger hidden"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button id="btnCancelPin" class="btn btn-outline" type="button">取消</button>
+        <button id="btnConfirmPin" class="btn btn-primary" type="button">確認進入</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function (global) {
+    'use strict';
+
+    const EMBEDDED_GAS_URL = '';
+    const STORAGE_RECORDS_KEY = 'ae_school_compass_v2_records';
+    const STORAGE_SETTINGS_KEY = 'ae_school_compass_v2_settings';
+    const QUESTION_TIME_LIMIT_SEC = 10;
+
+    // -------------------------------------------------------------------------
+    // 1. 5 大純選校價值觀指標（Stage 1 共 10 題：每指標 2 題控制變因純情境）
+    // -------------------------------------------------------------------------
+    const INDICATORS = {
+      LANG: { key: 'LANG', title: '1. 英文定位 / Role of English', leftKey: 'PURE', leftLabel: '🗣️ 語言本業 Pure Language', rightKey: 'TOOL', rightLabel: '💼 英文當工具 English+Business' },
+      DIST: { key: 'DIST', title: '2. 離家距離 / Distance', leftKey: 'NEAR', leftLabel: '🏠 近家省費 Near Home', rightKey: 'FAR', rightLabel: '✈️ 外宿獨立 Move Away' },
+      GOAL: { key: 'GOAL', title: '3. 學習目標 / Goal', leftKey: 'JOB', leftLabel: '🛠️ 實習就業 Job-Ready', rightKey: 'ACAD', rightLabel: '🎓 學術深造 Academic/Grad' },
+      STAB: { key: 'STAB', title: '4. 風險與穩定 / Stability', leftKey: 'STABLE', leftLabel: '🎖️ 公費保障 Public-Funded', rightKey: 'FREE', rightLabel: '🕊️ 自費自由 Free Choice' },
+      RISK: { key: 'RISK', title: '5. 備考策略 / Exam Strategy', leftKey: 'SAFE', leftLabel: '🛡️ 本群穩健 Home Track', rightKey: 'ADV', rightLabel: '⚡ 跨考獨招 Cross-Exam' }
+    };
+    const IND_ORDER = ['LANG', 'DIST', 'GOAL', 'STAB', 'RISK'];
+
+    const VALUE_QUESTIONS = [
+      { id: 1, ind: 'LANG', promptEn: 'How do you see English in your university major?', promptZh: '上大學後，你希望「英文」在你的課表裡扮演什麼角色？',
+        optA: { val: 'PURE', en: 'My main craft: translation, teaching & literature', zh: '我的核心專業：口筆譯、英語教學或語言深度' },
+        optB: { val: 'TOOL', en: 'A sharp tool paired with business, trade or marketing', zh: '我的加分工具：主修國貿、行銷或財經管理' } },
+      { id: 2, ind: 'DIST', promptEn: 'When imagining college life, what matters more about location?', promptZh: '想像大學生活地點，哪一種狀態對你比較實際？',
+        optA: { val: 'NEAR', en: 'Close to home / save rent & visit family often', zh: '離家近或交通方便，省住宿房租又能常回家' },
+        optB: { val: 'FAR', en: 'Move to another city & live independently in a dorm', zh: '到外縣市獨立住宿，體驗全新城市生活圈' } },
+      { id: 3, ind: 'GOAL', promptEn: 'Which senior-year university curriculum excites you more?', promptZh: '大三、大四的課程安排，哪一種更吸引你？',
+        optA: { val: 'JOB', en: 'Full-year paid corporate internship & job licenses', zh: '大四全學年進企業有薪實習、考取就業證照' },
+        optB: { val: 'ACAD', en: 'Deep research, academic exchange & grad school prep', zh: '深入專題研究、海外交換或準備考研究所' } },
+      { id: 4, ind: 'STAB', promptEn: 'Tuition & career security vs. total freedom: pick one.', promptZh: '「學費全免＋穩定分發但須受規範」vs.「自費但完全自由」，你選？',
+        optA: { val: 'STABLE', en: 'Free tuition & guaranteed career (accept military/police rules)', zh: '公費免學費＋每月津貼與穩定出路（願意受軍警紀律規範）' },
+        optB: { val: 'FREE', en: 'Pay tuition for freedom to switch majors, work & travel', zh: '寧願自費或辦學貸，換取轉系、打工與選職自由' } },
+      { id: 5, ind: 'RISK', promptEn: 'Regarding Grade 12 entrance exams, what is your gut stance?', promptZh: '面對高三升學考試準備，你的直覺態度比較像哪邊？',
+        optA: { val: 'SAFE', en: 'Focus on Applied English home track to maximize scores', zh: '守住外語群英語類本群優勢，穩穩把分數衝到最高' },
+        optB: { val: 'ADV', en: 'Willing to grind Accounting/Econ, GSAT or Police exams', zh: '願意多花力氣跨考會計經濟、學測或警專史地獨招' } },
+      { id: 6, ind: 'LANG', promptEn: 'Two senior graduation projects: which one sounds like you?', promptZh: '大學畢業專題二選一，你比較想做出哪一個成果？',
+        optA: { val: 'PURE', en: 'Bilingual picture book, subtitling or English teaching kit', zh: '雙語繪本翻譯、影音字幕譯製或英語教材開發' },
+        optB: { val: 'TOOL', en: 'Cross-border e-commerce pitch & financial market plan', zh: '跨境電商行銷企劃案、國貿報價或品牌財務分析' } },
+      { id: 7, ind: 'DIST', promptEn: 'If a great major requires a 3-hour train ride from home:', promptZh: '如果一個不錯的科系離家搭車要三小時以上、必須外宿：',
+        optA: { val: 'NEAR', en: 'Prefer keeping a closer school to cut living costs', zh: '還是會優先考慮較近的學校，減輕交通與生活開銷' },
+        optB: { val: 'FAR', en: 'Great! Moving far away is part of growing up', zh: '很棒啊！離家遠一點剛好訓練自己獨立生活' } },
+      { id: 8, ind: 'GOAL', promptEn: 'What makes a college department “worth it” in your eyes?', promptZh: '在你心裡，怎樣才算是一間「值得去唸」的科系？',
+        optA: { val: 'JOB', en: 'Graduates get hired fast with solid practical skills', zh: '一畢業就能無縫接軌職場、實作技能與起薪明確' },
+        optB: { val: 'ACAD', en: 'Rich academic reputation, research & global mobility', zh: '學術口碑深厚、師資研究強、未來進修或留學選擇多' } },
+      { id: 9, ind: 'STAB', promptEn: 'Five years after graduation, which lifestyle feels safer?', promptZh: '想像大學畢業後五年的生活，哪一種節奏讓你比較安心？',
+        optA: { val: 'STABLE', en: 'Structured public/military career path with fixed pay', zh: '在公職／軍警體制內按制度穩定升遷、不怕景氣波動' },
+        optB: { val: 'FREE', en: 'Dynamic private sector where pay & paths grow with risk', zh: '在一般企業或新創市場打拚，靠實力跳槽或創業爭取高彈性' } },
+      { id: 10, ind: 'RISK', promptEn: 'If your dream school requires taking an unfamiliar test subject:', promptZh: '如果真正心動的學校要多考你沒學過的科目（如經濟、史地或體測）：',
+        optA: { val: 'SAFE', en: 'Pick strong schools within my current exam subjects instead', zh: '改選目前既有考科就能申請的好學校，避免分散火力' },
+        optB: { val: 'ADV', en: 'Start preparing early—extra subjects won’t stop me', zh: '提早規劃補課或練體測，不想因為怕考科就放棄機會' } }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. 112 所真實校系總庫（涵蓋全台國立、私立與軍警校院）
+    //    屬性：id, schoolZh, schoolEn, deptZh, deptEn, track(ENG/BUS/MIL),
+    //          subTrack(ENG/BUS/POL), tier(PUB/PRI/MIL), region(N/C/S),
+    //          focus(PURE/TOOL), goal(JOB/ACAD), route, note
+    // -------------------------------------------------------------------------
+    const SCHOOLS = [
+      // === 國立大學／科技大學 PUB (46) ===
+      { id: 'S001', schoolZh: '國立臺灣科技大學', schoolEn: 'NTUST (Taiwan Tech)', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'N', focus: 'PURE', goal: 'ACAD', route: '統測外語群(15)／商管跨採', note: '頂尖國立科大外語首選，學術與國際資源極強' },
+      { id: 'S002', schoolZh: '國立臺灣科技大學', schoolEn: 'NTUST (Taiwan Tech)', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)／外語群名額', note: '頂尖國立企管，重視數位商務與跨域研究' },
+      { id: 'S003', schoolZh: '國立臺灣科技大學', schoolEn: 'NTUST (Taiwan Tech)', deptZh: '工業管理系', deptEn: 'Industrial Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: '結合作業研究、供應鏈數據與科技業管理' },
+      { id: 'S004', schoolZh: '國立臺灣科技大學', schoolEn: 'NTUST (Taiwan Tech)', deptZh: '資訊管理系', deptEn: 'Information Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: 'AI數據分析＋企業資訊系統開發頂尖科系' },
+      { id: 'S005', schoolZh: '國立臺北科技大學', schoolEn: 'Taipei Tech (NTUT)', deptZh: '應用英文系', deptEn: 'English', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'N', focus: 'PURE', goal: 'ACAD', route: '統測外語群英語類(15)', note: '雙北精華區，商務英語、口筆譯與科技溝通並重' },
+      { id: 'S006', schoolZh: '國立臺北科技大學', schoolEn: 'Taipei Tech (NTUT)', deptZh: '經營管理系', deptEn: 'Business Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '科技產業經營實務強，企業校友資源豐富' },
+      { id: 'S007', schoolZh: '國立臺北科技大學', schoolEn: 'Taipei Tech (NTUT)', deptZh: '資訊與財金管理系', deptEn: 'Info & Finance Mgmt', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: '結合金融科技(FinTech)與數據投資分析' },
+      { id: 'S008', schoolZh: '國立臺北科技大學', schoolEn: 'Taipei Tech (NTUT)', deptZh: '文化事業發展系', deptEn: 'Cultural Vocation Dev.', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測外語／商管跨類', note: '結合外語敘事、文創策展與文化產業經營' },
+      { id: 'S009', schoolZh: '國立臺北商業大學', schoolEn: 'NTUB', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'N', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '純商學背景加持的商務外語實戰科系' },
+      { id: 'S010', schoolZh: '國立臺北商業大學', schoolEn: 'NTUB', deptZh: '國際商務系', deptEn: 'International Business', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '國貿實務、跨境電商與台北企業實習表現強' },
+      { id: 'S011', schoolZh: '國立臺北商業大學', schoolEn: 'NTUB', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '金融證照與銀行金控實習密度極高' },
+      { id: 'S012', schoolZh: '國立臺北商業大學', schoolEn: 'NTUB', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '台北校區交通便利，企業營運實務扎實' },
+      { id: 'S013', schoolZh: '國立臺北商業大學', schoolEn: 'NTUB', deptZh: '會計資訊系', deptEn: 'Accounting Information', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '四大會計師事務所與審計實習對接率高' },
+      { id: 'S014', schoolZh: '國立臺北商業大學', schoolEn: 'NTUB', deptZh: '財政稅務系', deptEn: 'Public Finance & Tax', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '培育稅務規劃師與財稅公職／金融人才' },
+      { id: 'S015', schoolZh: '國立臺北護理健康大學', schoolEn: 'NTUNHS', deptZh: '健康事業管理系', deptEn: 'Health Care Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '醫院行政、醫務管理與長照產業經營專才' },
+      { id: 'S016', schoolZh: '國立聯合大學', schoolEn: 'NUU', deptZh: '經營管理學系', deptEn: 'Business Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'ACAD', route: '統測商管部分甄選名額', note: '位於苗栗！離家近省生活費的國立大學選擇' },
+      { id: 'S017', schoolZh: '國立聯合大學', schoolEn: 'NUU', deptZh: '資訊管理學系', deptEn: 'Information Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'ACAD', route: '統測商管部分甄選名額', note: '苗栗國立綜合大學，結合商業管理與資訊應用' },
+      { id: 'S018', schoolZh: '國立雲林科技大學', schoolEn: 'YunTech', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'C', focus: 'PURE', goal: 'ACAD', route: '統測外語群(15)／商管採計', note: '綠意大校園，跨設計／管理雙專長彈性高' },
+      { id: 'S019', schoolZh: '國立雲林科技大學', schoolEn: 'YunTech', deptZh: '國際管理學士學位學程', deptEn: 'International Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'ACAD', route: '統測商管／外語重視英文', note: '全英語與國際商管課程導向，非常適合應英跨讀' },
+      { id: 'S020', schoolZh: '國立雲林科技大學', schoolEn: 'YunTech', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: '中部國立研究型科大，重視個案與跨院修課' },
+      { id: 'S021', schoolZh: '國立雲林科技大學', schoolEn: 'YunTech', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: '中部指標財金系，培育金融分析與理財專才' },
+      { id: 'S022', schoolZh: '國立雲林科技大學', schoolEn: 'YunTech', deptZh: '會計系', deptEn: 'Accounting', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '會計師檢定與企業審計實務扎實' },
+      { id: 'S023', schoolZh: '國立臺中科技大學', schoolEn: 'NTCUST', deptZh: '應用英語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'C', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '台中市區交通便利，商務英文與翻譯並重' },
+      { id: 'S024', schoolZh: '國立臺中科技大學', schoolEn: 'NTCUST', deptZh: '國際貿易系', deptEn: 'International Trade', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '中部商專底蘊深厚，國貿實務與外語結合緊密' },
+      { id: 'S025', schoolZh: '國立臺中科技大學', schoolEn: 'NTCUST', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '一中商圈旁，實習機會與生活機能極佳' },
+      { id: 'S026', schoolZh: '國立臺中科技大學', schoolEn: 'NTCUST', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '金融證照與銀行實習資源豐富' },
+      { id: 'S027', schoolZh: '國立臺中科技大學', schoolEn: 'NTCUST', deptZh: '流通管理系', deptEn: 'Distribution Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '零售通路、門市營運與物流管理實戰' },
+      { id: 'S028', schoolZh: '國立臺中科技大學', schoolEn: 'NTCUST', deptZh: '保險金融管理系', deptEn: 'Insurance & Finance', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '風險控管、保單規劃與金融理財實務' },
+      { id: 'S029', schoolZh: '國立勤益科技大學', schoolEn: 'NCUT', deptZh: '應用英語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'C', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '台中太平國立科大，結合商務溝通與第二外語' },
+      { id: 'S030', schoolZh: '國立勤益科技大學', schoolEn: 'NCUT', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '製造業管理與中小企業實務導向' },
+      { id: 'S031', schoolZh: '國立勤益科技大學', schoolEn: 'NCUT', deptZh: '休閒產業管理系', deptEn: 'Leisure Industry Mgmt', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測外語／商管跨類', note: '結合觀光遊憩活動與園區營運管理' },
+      { id: 'S032', schoolZh: '國立虎尾科技大學', schoolEn: 'NFU', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'C', focus: 'PURE', goal: 'JOB', route: '統測外語群(15)／商管部分名額', note: '重視海外實習與英文專題，生活費親民' },
+      { id: 'S033', schoolZh: '國立虎尾科技大學', schoolEn: 'NFU', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '紮實五管訓練與在地企業實習' },
+      { id: 'S034', schoolZh: '國立虎尾科技大學', schoolEn: 'NFU', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '財金投資與地方金融實務並重' },
+      { id: 'S035', schoolZh: '國立高雄科技大學', schoolEn: 'NKUST', deptZh: '應用英語系', deptEn: 'English', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'S', focus: 'PURE', goal: 'ACAD', route: '統測外語群英語類(15)', note: '南部規模最大國立科大，口筆譯與商務並重' },
+      { id: 'S036', schoolZh: '國立高雄科技大學', schoolEn: 'NKUST', deptZh: '國際企業系', deptEn: 'International Business', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: '南部國貿外銷與跨國企業營運主力' },
+      { id: 'S037', schoolZh: '國立高雄科技大學', schoolEn: 'NKUST', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Distribution', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '電商通路、品牌行銷與物流整合' },
+      { id: 'S038', schoolZh: '國立高雄科技大學', schoolEn: 'NKUST', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: '高雄旗艦財金系，跨足證券與金融分析' },
+      { id: 'S039', schoolZh: '國立高雄科技大學', schoolEn: 'NKUST', deptZh: '運籌管理系', deptEn: 'Logistics Management', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '緊鄰高雄港，培育海空運籌與全球供應鏈專才' },
+      { id: 'S040', schoolZh: '國立高雄科技大學', schoolEn: 'NKUST', deptZh: '會計資訊系', deptEn: 'Accounting Information', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '南部大型會計與企業資訊治理人才庫' },
+      { id: 'S041', schoolZh: '國立高雄餐旅大學', schoolEn: 'NKUHT', deptZh: '應用英語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'S', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '聚焦航空、國際飯店與觀光會展高階英語' },
+      { id: 'S042', schoolZh: '國立高雄餐旅大學', schoolEn: 'NKUHT', deptZh: '航空暨運輸服務管理系', deptEn: 'Air Transport Service Mgmt', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測外語／餐旅等管道', note: '空服地勤與航空運輸管理指標名校' },
+      { id: 'S043', schoolZh: '國立屏東科技大學', schoolEn: 'NPUST', deptZh: '應用外語系', deptEn: 'Modern Languages', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'S', focus: 'PURE', goal: 'ACAD', route: '統測外語群英語類(15)', note: '全台最美大校園之一，結合雙語與文化探索' },
+      { id: 'S044', schoolZh: '國立屏東科技大學', schoolEn: 'NPUST', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '特色農企業與一般管理並重，校園生活悠閒' },
+      { id: 'S045', schoolZh: '國立屏東大學', schoolEn: 'NPTU', deptZh: '應用英語學系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'S', focus: 'PURE', goal: 'ACAD', route: '統測外語群英語類(15)', note: '結合會展認證與英語教學，多益金色比例高' },
+      { id: 'S046', schoolZh: '國立澎湖科技大學', schoolEn: 'NPU', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'S', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '離島海島大學體驗，結合觀光外語與導覽實務' },
+      { id: 'S047', schoolZh: '國立澎湖科技大學', schoolEn: 'NPU', deptZh: '行銷與物流管理系', deptEn: 'Marketing & Logistics', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管／外語管道', note: '離島國立商管，適合想體驗海島獨立生活者' },
+      { id: 'S048', schoolZh: '國立金門大學', schoolEn: 'NQU', deptZh: '應用英語學系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PUB', region: 'S', focus: 'PURE', goal: 'ACAD', route: '統測外語群英語類(15)', note: '離島國立大學補助多，具兩岸與國際交流視野' },
+      { id: 'S049', schoolZh: '國立金門大學', schoolEn: 'NQU', deptZh: '企業管理學系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PUB', region: 'S', focus: 'TOOL', goal: 'ACAD', route: '統測商管群(09)', note: '金門縣就學津貼友善，培養區域商管人才' },
+
+      // === 私立指標科技大學／大學 PRI (48) ===
+      { id: 'S050', schoolZh: '致理科技大學', schoolEn: 'Chihlee Univ. of Tech', deptZh: '應用英語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'JOB', route: '統測外語群(15)／商管名額', note: '板橋都會區私校龍頭，實習就業率極高' },
+      { id: 'S051', schoolZh: '致理科技大學', schoolEn: 'Chihlee Univ. of Tech', deptZh: '國際貿易系', deptEn: 'International Trade', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '國貿證照輔導扎實，外語＋貿易實戰強' },
+      { id: 'S052', schoolZh: '致理科技大學', schoolEn: 'Chihlee Univ. of Tech', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '都會商務實習鏈結強，就業口碑佳' },
+      { id: 'S053', schoolZh: '致理科技大學', schoolEn: 'Chihlee Univ. of Tech', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Distribution', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '連鎖通路、電商與門市店長培訓實務' },
+      { id: 'S054', schoolZh: '致理科技大學', schoolEn: 'Chihlee Univ. of Tech', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '銀行金融證照輔導密集，實習轉正機會多' },
+      { id: 'S055', schoolZh: '德明財經科技大學', schoolEn: 'Takming University', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '緊鄰內湖科學園區，全學年商用英文實習強' },
+      { id: 'S056', schoolZh: '德明財經科技大學', schoolEn: 'Takming University', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '結合內科園區企業實習與時尚經營模組' },
+      { id: 'S057', schoolZh: '德明財經科技大學', schoolEn: 'Takming University', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '校內王牌財經系，對接證券銀行金控產業' },
+      { id: 'S058', schoolZh: '德明財經科技大學', schoolEn: 'Takming University', deptZh: '行銷管理系', deptEn: 'Marketing Management', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '聚焦數位廣告投放與消費者市場分析' },
+      { id: 'S059', schoolZh: '實踐大學', schoolEn: 'Shih Chien University', deptZh: '應用外語學系（臺北校區）', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'ACAD', route: '統測外語群甄選／登記', note: '大直都會設計氛圍校園，結合外語與商務實作' },
+      { id: 'S060', schoolZh: '實踐大學', schoolEn: 'Shih Chien University', deptZh: '國際經營與貿易學系', deptEn: 'International Business', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'ACAD', route: '統測商管／外語相關管道', note: '台北普大體系收技職生熱門系，重視國際視野' },
+      { id: 'S061', schoolZh: '銘傳大學', schoolEn: 'Ming Chuan University', deptZh: '應用英語學系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'ACAD', route: '四技二專／外語群部分管道', note: '雙語教學與英語演講辯論傳統強，外籍師資多' },
+      { id: 'S062', schoolZh: '龍華科技大學', schoolEn: 'Lunghwa Univ. of Sci & Tech', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '桃園龜山近雙北，主打商務會展與文教雙軸' },
+      { id: 'S063', schoolZh: '龍華科技大學', schoolEn: 'Lunghwa Univ. of Sci & Tech', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '推動訂單式就業學程，強調AI與電商營運' },
+      { id: 'S064', schoolZh: '龍華科技大學', schoolEn: 'Lunghwa Univ. of Sci & Tech', deptZh: '國際企業系', deptEn: 'International Business', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '培育跨國貿易與大數據商務應用人才' },
+      { id: 'S065', schoolZh: '龍華科技大學', schoolEn: 'Lunghwa Univ. of Sci & Tech', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '金融理財規劃與產學合作實習完整' },
+      { id: 'S066', schoolZh: '明新科技大學', schoolEn: 'MUST', deptZh: '國際商務外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測外語／商管群', note: '新竹緊鄰竹科，雙語＋商務＋日德二外培訓' },
+      { id: 'S067', schoolZh: '明新科技大學', schoolEn: 'MUST', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '竹苗地區企業人脈廣，重智慧營運管理' },
+      { id: 'S068', schoolZh: '明新科技大學', schoolEn: 'MUST', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Logistics', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '結合智慧物流與跨境電商實務模組' },
+      { id: 'S069', schoolZh: '景文科技大學', schoolEn: 'JUST', deptZh: '應用外語系（英文組）', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '新北新店，結合飯店會展與航空地勤英語' },
+      { id: 'S070', schoolZh: '景文科技大學', schoolEn: 'JUST', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '著重微型創業與觀光服務管理企劃' },
+      { id: 'S071', schoolZh: '景文科技大學', schoolEn: 'JUST', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Logistics', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '結合服務業通路實習與商務競賽' },
+      { id: 'S072', schoolZh: '醒吾科技大學', schoolEn: 'Hwu University', deptZh: '應用英語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '林口校區，注重空運旅運與商務英語實務' },
+      { id: 'S073', schoolZh: '醒吾科技大學', schoolEn: 'Hwu University', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Distribution', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '主打社群行銷、直播電商與新零售操作' },
+      { id: 'S074', schoolZh: '健行科技大學', schoolEn: 'Chien Hsin Univ.', deptZh: '應用外語系（英語組）', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'N', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '中壢火車站旁，培養國際商務與觀光英語人才' },
+      { id: 'S075', schoolZh: '萬能科技大學', schoolEn: 'Vanung University', deptZh: '航空暨運輸服務管理系', deptEn: 'Aviation & Transport Mgmt', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測外語／餐旅／商管', note: '緊鄰桃園機場，航空城實習資源與地利強' },
+      { id: 'S076', schoolZh: '中國科技大學', schoolEn: 'China Univ. of Tech', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '台北文山／新竹湖口雙校區，交通便利' },
+      { id: 'S077', schoolZh: '中國科技大學', schoolEn: 'China Univ. of Tech', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Logistics', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'N', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '重數位企劃與零售服務業管理實務' },
+      { id: 'S078', schoolZh: '朝陽科技大學', schoolEn: 'CYUT', deptZh: '應用英語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'C', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '英語教學＋國際商務雙模組，海外實習豐富' },
+      { id: 'S079', schoolZh: '朝陽科技大學', schoolEn: 'CYUT', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '獲AACSB國際商管認證，強調AI商務應用' },
+      { id: 'S080', schoolZh: '朝陽科技大學', schoolEn: 'CYUT', deptZh: '國際企業系', deptEn: 'International Business', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '重視全球化貿易實務與外語商務整合' },
+      { id: 'S081', schoolZh: '朝陽科技大學', schoolEn: 'CYUT', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '金融科技與投資實務操作資源齊全' },
+      { id: 'S082', schoolZh: '朝陽科技大學', schoolEn: 'CYUT', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Logistics', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'C', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '數位行銷與通路實作教室完整' },
+      { id: 'S083', schoolZh: '嶺東科技大學', schoolEn: 'Ling Tung University', deptZh: '應用外語系（應用英語組）', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'C', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '台中老牌商管設計私校，重商務溝通' },
+      { id: 'S084', schoolZh: '僑光科技大學', schoolEn: 'Overseas Chinese Univ.', deptZh: '應用外語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'C', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '台中逢甲商圈旁，產學攜手與跨境商務強' },
+      { id: 'S085', schoolZh: '文藻外語大學', schoolEn: 'Wenzao Ursuline Univ.', deptZh: '英國語文學系', deptEn: 'English', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'S', focus: 'PURE', goal: 'ACAD', route: '統測外語群英語類(15)', note: '全台唯一外語專門大學，全英語沉浸環境首選' },
+      { id: 'S086', schoolZh: '文藻外語大學', schoolEn: 'Wenzao Ursuline Univ.', deptZh: '翻譯系', deptEn: 'Translation & Interpreting', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'S', focus: 'PURE', goal: 'ACAD', route: '統測外語群英語類(15)', note: '國內少見專業大學部口筆譯訓練系所' },
+      { id: 'S087', schoolZh: '文藻外語大學', schoolEn: 'Wenzao Ursuline Univ.', deptZh: '國際事務系', deptEn: 'International Affairs', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'ACAD', route: '統測外語／商管管道', note: '培養外語外交、跨國非營利與國際政經人才' },
+      { id: 'S088', schoolZh: '文藻外語大學', schoolEn: 'Wenzao Ursuline Univ.', deptZh: '數位內容應用與管理系', deptEn: 'Digital Content App & Mgmt', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測外語／商管／資管', note: '結合雙語內容企劃、數位媒體設計與行銷' },
+      { id: 'S089', schoolZh: '南臺科技大學', schoolEn: 'STUST', deptZh: '應用英語系', deptEn: 'Applied English', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'S', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '結合商務行銷、觀光與財經課程模組' },
+      { id: 'S090', schoolZh: '南臺科技大學', schoolEn: 'STUST', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '南部規模最大商管私校之一，產學合作強' },
+      { id: 'S091', schoolZh: '南臺科技大學', schoolEn: 'STUST', deptZh: '國際企業系', deptEn: 'International Business', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '重視跨境電商、國際供應鏈與外語溝通' },
+      { id: 'S092', schoolZh: '南臺科技大學', schoolEn: 'STUST', deptZh: '財務金融系', deptEn: 'Finance', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '設專業金融模擬教室，銀行實習資源多' },
+      { id: 'S093', schoolZh: '南臺科技大學', schoolEn: 'STUST', deptZh: '行銷與流通管理系', deptEn: 'Marketing & Distribution', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '結合大數據行銷與零售供應鏈實務' },
+      { id: 'S094', schoolZh: '崑山科技大學', schoolEn: 'Kun Shan University', deptZh: '全球商務與行銷系', deptEn: 'Global Business & Marketing', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測外語／商管群', note: '整合外語商務與數位行銷實作' },
+      { id: 'S095', schoolZh: '樹德科技大學', schoolEn: 'Shu-Te University', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'S', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '高雄校區，重口語表達、商務觀光英語與專題' },
+      { id: 'S096', schoolZh: '正修科技大學', schoolEn: 'Cheng Shiu Univ.', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'ENG', subTrack: 'ENG', tier: 'PRI', region: 'S', focus: 'PURE', goal: 'JOB', route: '統測外語群英語類(15)', note: '主打商展導遊領隊證照與觀光商務模組' },
+      { id: 'S097', schoolZh: '台南應用科技大學', schoolEn: 'TUT', deptZh: '企業管理系', deptEn: 'Business Administration', track: 'BUS', subTrack: 'BUS', tier: 'PRI', region: 'S', focus: 'TOOL', goal: 'JOB', route: '統測商管群(09)', note: '將美學文創與時尚產業融入管理課程' },
+
+      // === 軍警公費校院 MIL (15) ===
+      { id: 'S098', schoolZh: '國防大學 政治作戰學院', schoolEn: 'NDU Political Warfare', deptZh: '應用外語學系', deptEn: 'Applied Foreign Languages', track: 'MIL', subTrack: 'ENG', tier: 'MIL', region: 'N', focus: 'PURE', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '公費軍校＋外語情報溝通，畢業少尉任官' },
+      { id: 'S099', schoolZh: '國防大學 政治作戰學院', schoolEn: 'NDU Political Warfare', deptZh: '新聞學系', deptEn: 'Journalism', track: 'MIL', subTrack: 'ENG', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '公費軍校培育國防傳播、外語公關與影音媒體官' },
+      { id: 'S100', schoolZh: '國防大學 政治作戰學院', schoolEn: 'NDU Political Warfare', deptZh: '心理及社會工作學系', deptEn: 'Psychology & Social Work', track: 'MIL', subTrack: 'POL', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '公費就讀心輔與社工專業，服務部隊與家庭輔導' },
+      { id: 'S101', schoolZh: '國防大學 管理學院', schoolEn: 'NDU Management College', deptZh: '財務管理學系', deptEn: 'Financial Management', track: 'MIL', subTrack: 'BUS', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '公費免學費＋零用金，培養國防財會專才' },
+      { id: 'S102', schoolZh: '國防大學 管理學院', schoolEn: 'NDU Management College', deptZh: '運籌管理學系', deptEn: 'Logistics Management', track: 'MIL', subTrack: 'BUS', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '後勤供應鏈調度專長，公費畢業任官' },
+      { id: 'S103', schoolZh: '國防大學 管理學院', schoolEn: 'NDU Management College', deptZh: '資訊管理學系', deptEn: 'Information Management', track: 'MIL', subTrack: 'BUS', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '培養國防資訊系統與資安管理軍官' },
+      { id: 'S104', schoolZh: '陸軍軍官學校', schoolEn: 'R.O.C. Military Academy', deptZh: '管理科學學系', deptEn: 'Management Science', track: 'MIL', subTrack: 'BUS', tier: 'MIL', region: 'S', focus: 'TOOL', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '高雄鳳山校區，公費四年生培訓少尉軍官' },
+      { id: 'S105', schoolZh: '海軍軍官學校', schoolEn: 'R.O.C. Naval Academy', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'MIL', subTrack: 'ENG', tier: 'MIL', region: 'S', focus: 'PURE', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '高雄左營校區，海軍國際敦睦與外語聯繫' },
+      { id: 'S106', schoolZh: '海軍軍官學校', schoolEn: 'R.O.C. Naval Academy', deptZh: '資訊管理系', deptEn: 'Information Management', track: 'MIL', subTrack: 'BUS', tier: 'MIL', region: 'S', focus: 'TOOL', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '高雄左營校區，培養海軍資訊管理與系統官' },
+      { id: 'S107', schoolZh: '空軍軍官學校', schoolEn: 'Air Force Academy', deptZh: '應用外語系', deptEn: 'Applied Foreign Languages', track: 'MIL', subTrack: 'ENG', tier: 'MIL', region: 'S', focus: 'PURE', goal: 'JOB', route: '軍事正期班（統測／學測）', note: '高雄岡山校區，航空國際合作與外語專長' },
+      { id: 'S108', schoolZh: '陸軍專科學校', schoolEn: 'Army Academy', deptZh: '工程管理科（士官二專班）', deptEn: 'Engineering Mgmt (2-Yr)', track: 'MIL', subTrack: 'BUS', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '國軍士官二專班（可統測）', note: '桃園中壢，兩年畢業任下士，役期約6年較短' },
+      { id: 'S109', schoolZh: '中央警察大學', schoolEn: 'Central Police Univ.', deptZh: '乙組（外事／行政警察學系）', deptEn: 'Foreign Affairs / Police Admin', track: 'MIL', subTrack: 'POL', tier: 'MIL', region: 'N', focus: 'PURE', goal: 'ACAD', route: '⚠️ 僅採學測獨招（不看統測）', note: '外事警察極需高階英語力！須考學測＋體測複試' },
+      { id: 'S110', schoolZh: '中央警察大學', schoolEn: 'Central Police Univ.', deptZh: '乙組（國境警察／犯罪防治學系）', deptEn: 'Border Police / Crime Prev.', track: 'MIL', subTrack: 'POL', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'ACAD', route: '⚠️ 僅採學測獨招（不看統測）', note: '機場國境移民查驗與犯罪防治，重視外語溝通' },
+      { id: 'S111', schoolZh: '臺灣警察專科學校', schoolEn: 'Taiwan Police College', deptZh: '乙組（行政／刑事警察科）', deptEn: 'Police Admin / Criminal (2-Yr)', track: 'MIL', subTrack: 'POL', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '⚠️ 警專獨立招生筆試（乙組）', note: '考國英數B史地；免學雜費＋津貼約2.1萬就業快' },
+      { id: 'S112', schoolZh: '臺灣警察專科學校', schoolEn: 'Taiwan Police College', deptZh: '甲組（消防安全／海巡科）', deptEn: 'Fire Safety / Coast Guard (2-Yr)', track: 'MIL', subTrack: 'POL', tier: 'MIL', region: 'N', focus: 'TOOL', goal: 'JOB', route: '⚠️ 警專獨立招生筆試（甲組）', note: '需考數A物化；兩年公費培訓後考特考任職' }
+    ];
+
+    const SCHOOL_BY_ID = Object.fromEntries(SCHOOLS.map(s => [s.id, s]));
+
+    const TIER_META = {
+      PUB: { label: '國立 National', cls: 'tag-PUB', color: '#1a4b84' },
+      PRI: { label: '私立 Private', cls: 'tag-PRI', color: '#7c3aed' },
+      MIL: { label: '軍警公費 Mil/Police', cls: 'tag-MIL', color: '#166534' }
+    };
+    const TRACK_META = {
+      ENG: { label: '應英 English', color: '#0f766e' },
+      BUS: { label: '商管 Business', color: '#2563eb' },
+      MIL: { label: '軍警 Mil/Pol', color: '#166534' }
+    };
+    const REGION_META = {
+      N: { label: '北部 North', color: '#d97706' },
+      C: { label: '中部 Central', color: '#0891b2' },
+      S: { label: '南部/離島 South', color: '#be185d' }
+    };
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Stage 1 計分 + 智慧從 112 校系抽樣 21 所（確保多樣性＋精準對決）
+    // -------------------------------------------------------------------------
+    function computeIndicatorScores(stage1Answers) {
+      const raw = {
+        LANG: { PURE: 0, TOOL: 0 },
+        DIST: { NEAR: 0, FAR: 0 },
+        GOAL: { JOB: 0, ACAD: 0 },
+        STAB: { STABLE: 0, FREE: 0 },
+        RISK: { SAFE: 0, ADV: 0 }
+      };
+      (stage1Answers || []).forEach(a => {
+        if (raw[a.ind] && raw[a.ind][a.chosen] != null) {
+          raw[a.ind][a.chosen] += 1;
+        }
+      });
+      return {
+        LANG: raw.LANG.TOOL >= 2 ? 'TOOL' : (raw.LANG.PURE >= 2 ? 'PURE' : 'BAL'),
+        DIST: raw.DIST.FAR >= 2 ? 'FAR' : (raw.DIST.NEAR >= 2 ? 'NEAR' : 'BAL'),
+        GOAL: raw.GOAL.ACAD >= 2 ? 'ACAD' : (raw.GOAL.JOB >= 2 ? 'JOB' : 'BAL'),
+        STAB: raw.STAB.STABLE >= 2 ? 'STABLE' : (raw.STAB.FREE >= 2 ? 'FREE' : 'BAL'),
+        RISK: raw.RISK.ADV >= 2 ? 'ADV' : (raw.RISK.SAFE >= 2 ? 'SAFE' : 'BAL'),
+        raw
+      };
+    }
+
+    function draw21SchoolsForBracket(indScores) {
+      // Guarantees balanced exposure across tiers while weighting 6 tailored slots toward Stage 1 profile
+      const pubEng = shuffleArray(SCHOOLS.filter(s => s.tier === 'PUB' && s.track === 'ENG'));
+      const pubBus = shuffleArray(SCHOOLS.filter(s => s.tier === 'PUB' && s.track === 'BUS'));
+      const priEng = shuffleArray(SCHOOLS.filter(s => s.tier === 'PRI' && s.track === 'ENG'));
+      const priBus = shuffleArray(SCHOOLS.filter(s => s.tier === 'PRI' && s.track === 'BUS'));
+      const milAll = shuffleArray(SCHOOLS.filter(s => s.tier === 'MIL'));
+
+      const picked = new Map();
+      const take = (arr, n) => {
+        let taken = 0;
+        for (let i = 0; i < arr.length && taken < n; i++) {
+          if (!picked.has(arr[i].id)) {
+            picked.set(arr[i].id, arr[i]);
+            taken += 1;
+          }
+        }
+      };
+
+      // Base diverse core: 4 PUB ENG, 4 PUB BUS, 3 PRI ENG, 3 PRI BUS, 3 MIL = 17
+      take(pubEng, 4);
+      take(pubBus, 4);
+      take(priEng, 3);
+      take(priBus, 3);
+      take(milAll, indScores.STAB === 'STABLE' ? 4 : 3);
+
+      // Fill remaining up to 21 weighted by Stage 1 alignment score
+      const remaining = shuffleArray(SCHOOLS.filter(s => !picked.has(s.id))).sort((a, b) => {
+        const fit = (s) => {
+          let pts = 0;
+          if (indScores.LANG === 'PURE' && s.focus === 'PURE') pts += 2;
+          if (indScores.LANG === 'TOOL' && s.focus === 'TOOL') pts += 2;
+          if (indScores.GOAL === 'ACAD' && s.goal === 'ACAD') pts += 1;
+          if (indScores.GOAL === 'JOB' && s.goal === 'JOB') pts += 1;
+          if (indScores.STAB === 'STABLE' && s.tier === 'MIL') pts += 2;
+          if (indScores.DIST === 'NEAR' && s.region === 'C') pts += 1;
+          return pts;
+        };
+        return fit(b) - fit(a);
+      });
+
+      take(remaining, 21 - picked.size);
+      const list21 = shuffleArray(Array.from(picked.values()));
+
+      // First 10 enter Play-In (5 matches -> 5 winners); remaining 11 wait as Round of 16 seeds
+      const playInPairs = [];
+      for (let i = 0; i < 10; i += 2) {
+        playInPairs.push([list21[i], list21[i + 1]]);
+      }
+      const directSeeds11 = list21.slice(10, 21);
+      return { list21, playInPairs, directSeeds11 };
+    }
+
+    function detectContrasts(indScores, championSchool, top4Ids) {
+      const top4 = top4Ids.map(id => SCHOOL_BY_ID[id]).filter(Boolean);
+      const messages = [];
+
+      const hasMilTop2 = top4.slice(0, 2).some(s => s.tier === 'MIL');
+      if (indScores.STAB === 'FREE' && hasMilTop2) {
+        messages.push('你在指標題偏愛「自費自由度」，但校系對決卻讓「軍警公費校院」打進前二！這代表公費免學費與穩定分發對你其實很有吸引力，值得認真評估軍警生活規範能否接受。');
+      }
+      if (indScores.STAB === 'STABLE' && !top4.some(s => s.tier === 'MIL')) {
+        messages.push('你在指標題期待「公費穩定保障」，但真實對決卻把軍警校院都淘汰了——代表你心底其實還是較嚮往一般大學的自由校園。');
+      }
+      if (indScores.RISK === 'SAFE' && top4.some(s => s.id === 'S109' || s.id === 'S110' || s.id === 'S111' || s.id === 'S112' || s.subTrack === 'BUS')) {
+        messages.push('你在指標題偏向「留在本群穩健衝分」，但最終心動校系包含商管或警大/警專（需補會計經濟、學測或警專獨招），記得提早確認跨考時間成本！');
+      }
+      if (indScores.LANG === 'PURE' && top4[0] && top4[0].subTrack === 'BUS') {
+        messages.push('你自認偏好「純語言深度」，但最後冠軍卻是商管系！其實你對企業實務與跨域管理也有潛在興趣，可考慮「應英＋商管雙主修／跨修」。');
+      }
+      return messages;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. CRC32, UTF-8 Base64Url, V2 Token 編解碼與容錯匯入
+    // -------------------------------------------------------------------------
+    const CRC_TABLE = (function () {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32Hex(str) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < str.length; i++) crc = CRC_TABLE[(crc ^ str.charCodeAt(i)) & 0xff] ^ (crc >>> 8);
+      return ((crc ^ 0xffffffff) >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function utf8ToBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlToUtf8(b64u) {
+      let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function normalizeClass(c) { return String(c || '').trim().replace(/\s+/g, '').toUpperCase(); }
+    function makeStudentKey(r) { return normalizeClass(r.className) + '#' + Number(r.seat); }
+    function schoolFullLabel(id) { const s = SCHOOL_BY_ID[id]; return s ? `${s.schoolZh} ${s.deptZh}` : id; }
+
+    function buildSubmissionRecord(identity, stage1Answers, matches) {
+      const indScores = computeIndicatorScores(stage1Answers);
+      const wins = {};
+      const winMs = {};
+      matches.forEach(m => {
+        wins[m.winId] = (wins[m.winId] || 0) + 1;
+        winMs[m.winId] = (winMs[m.winId] || 0) + Number(m.ms || 0);
+      });
+      // Champion = winner of match #30 (or highest wins), Runner-up = loser of match #30, then remaining top wins
+      const lastMatch = matches[matches.length - 1];
+      const finalists = lastMatch ? [lastMatch.winId, lastMatch.loseId] : [];
+      const others = Object.keys(wins)
+        .filter(id => !finalists.includes(id))
+        .sort((a, b) => (wins[b] - wins[a]) || ((winMs[a] / wins[a]) - (winMs[b] / wins[b])));
+      const top4 = [...finalists, ...others].slice(0, 4);
+
+      const allTimes = [...stage1Answers.map(a => a.ms), ...matches.map(m => m.ms)];
+      const timeouts = [...stage1Answers, ...matches].filter(x => x.to).length;
+      const avgMs = allTimes.length ? Math.round(allTimes.reduce((a, b) => a + b, 0) / allTimes.length) : 0;
+
+      const contrasts = detectContrasts(indScores, SCHOOL_BY_ID[top4[0]], top4);
+
+      const record = {
+        v: 2,
+        className: String(identity.className || '').trim(),
+        seat: Number(identity.seat),
+        name: String(identity.name || '').trim(),
+        ts: Date.now(),
+        ind: {
+          LANG: indScores.LANG, DIST: indScores.DIST, GOAL: indScores.GOAL,
+          STAB: indScores.STAB, RISK: indScores.RISK, raw: indScores.raw
+        },
+        top4,
+        contrasts,
+        timeouts,
+        avgMs,
+        stage1Answers,
+        matches,
+        source: 'local'
+      };
+      record.token = encodeRecordToken(record);
+      return record;
+    }
+
+    function encodeRecordToken(record) {
+      const slim = {
+        v: 2,
+        c: record.className,
+        s: Number(record.seat),
+        n: record.name,
+        t: Number(record.ts),
+        ind: {
+          LANG: record.ind.LANG, DIST: record.ind.DIST, GOAL: record.ind.GOAL,
+          STAB: record.ind.STAB, RISK: record.ind.RISK, raw: record.ind.raw
+        },
+        t4: record.top4,
+        ct: (record.contrasts || []).length,
+        to: Number(record.timeouts || 0),
+        ms: Number(record.avgMs || 0)
+      };
+      const b64u = utf8ToBase64Url(JSON.stringify(slim));
+      const crc = crc32Hex(b64u);
+      return '[[AESCHOOL_V2|' + b64u + '|' + crc + ']]';
+    }
+
+    function decodeAndVerifyToken(rawToken) {
+      const cleaned = rawToken.replace(/\s+/g, '');
+      const m = /^\[\[AESCHOOL_V2\|([A-Za-z0-9\-_]+)\|([0-9a-fA-F]{8})\]\]$/.exec(cleaned);
+      if (!m) return { ok: false, reason: '代碼格式不符' };
+
+      const b64u = m[1];
+      const crc = m[2].toLowerCase();
+      if (crc32Hex(b64u) !== crc) return { ok: false, reason: '校驗碼不相符' };
+
+      let obj;
+      try { obj = JSON.parse(base64UrlToUtf8(b64u)); } catch (e) { return { ok: false, reason: '解碼失敗' }; }
+
+      if (!obj || obj.v !== 2 || !obj.c || !Number.isInteger(Number(obj.s)) || Number(obj.s) <= 0 || !obj.ind || !Array.isArray(obj.t4) || obj.t4.length < 2) {
+        return { ok: false, reason: '必要欄位缺失' };
+      }
+      if (!obj.t4.every(id => Boolean(SCHOOL_BY_ID[id]))) {
+        return { ok: false, reason: '包含無效校系 ID' };
+      }
+
+      const contrasts = detectContrasts(obj.ind, SCHOOL_BY_ID[obj.t4[0]], obj.t4);
+      return {
+        ok: true,
+        record: {
+          v: 2,
+          className: String(obj.c).trim(),
+          seat: Number(obj.s),
+          name: String(obj.n || (obj.s + '號')).trim(),
+          ts: Number(obj.t) || Date.now(),
+          ind: obj.ind,
+          top4: obj.t4,
+          contrasts,
+          timeouts: Number(obj.to || 0),
+          avgMs: Number(obj.ms || 0),
+          token: '[[AESCHOOL_V2|' + b64u + '|' + crc + ']]',
+          source: 'import'
+        }
+      };
+    }
+
+    function parseBulkSubmissions(rawText) {
+      const text = String(rawText || '');
+      const re = /\[\[\s*AESCHOOL_V2\s*\|\s*([A-Za-z0-9\-_\s]+?)\s*\|\s*([0-9a-fA-F\s]{8,16})\s*\]\]/g;
+      const validMap = new Map();
+      const errors = [];
+      let totalFound = 0;
+      let duplicateInBatch = 0;
+      let match;
+
+      while ((match = re.exec(text)) !== null) {
+        totalFound += 1;
+        const reconstructed = '[[AESCHOOL_V2|' + match[1].replace(/\s+/g, '') + '|' + match[2].replace(/\s+/g, '') + ']]';
+        const res = decodeAndVerifyToken(reconstructed);
+        if (!res.ok) { errors.push({ snippet: match[0].slice(0, 48) + '...', reason: res.reason }); continue; }
+        const rec = res.record;
+        const key = makeStudentKey(rec);
+        if (validMap.has(key)) {
+          duplicateInBatch += 1;
+          if (rec.ts >= validMap.get(key).ts) validMap.set(key, rec);
+        } else validMap.set(key, rec);
+      }
+      return { totalFound, records: Array.from(validMap.values()), duplicateInBatch, errors };
+    }
+
+    function mergeRecords(existingList, incomingList) {
+      const map = new Map();
+      (existingList || []).forEach(r => map.set(makeStudentKey(r), r));
+      let added = 0, updated = 0, skippedOlder = 0;
+
+      (incomingList || []).forEach(r => {
+        const key = makeStudentKey(r);
+        if (!map.has(key)) { map.set(key, r); added += 1; }
+        else if (Number(r.ts) > Number(map.get(key).ts)) { map.set(key, r); updated += 1; }
+        else skippedOlder += 1;
+      });
+
+      const merged = Array.from(map.values()).sort((a, b) => {
+        const cCmp = String(a.className).localeCompare(String(b.className), 'zh-Hant');
+        return cCmp !== 0 ? cCmp : (Number(a.seat) - Number(b.seat));
+      });
+      return { merged, added, updated, skippedOlder };
+    }
+
+    function indLabelText(indKey, val) {
+      const m = INDICATORS[indKey];
+      if (!m) return val;
+      if (val === m.leftKey) return m.leftLabel.split(' ')[1];
+      if (val === m.rightKey) return m.rightLabel.split(' ')[1];
+      return '平衡';
+    }
+
+    function getStudentWatchGroups(r) {
+      const groups = [];
+      const t4 = (r.top4 || []).map(id => SCHOOL_BY_ID[id]).filter(Boolean);
+      if ((r.contrasts && r.contrasts.length) || detectContrasts(r.ind, t4[0], r.top4).length) groups.push('CONTRAST');
+      if (r.ind.STAB === 'STABLE' || t4.slice(0, 2).some(s => s.tier === 'MIL')) groups.push('MIL');
+      if (r.ind.LANG === 'TOOL' || r.ind.RISK === 'ADV') groups.push('BUS_TOOL');
+      if (r.ind.DIST === 'NEAR') groups.push('NEAR_HOME');
+      if (r.ind.GOAL === 'ACAD') groups.push('ACAD');
+      return groups;
+    }
+
+    function csvCell(val) {
+      const s = String(val == null ? '' : val);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function buildCsv(records) {
+      const headers = [
+        '班級', '座號', '姓名', '作答時間', '平均每題秒數', '超時題數',
+        '冠軍校系#1', '亞軍校系#2', '四強#3', '四強#4',
+        '英文定位', '離家距離', '學習目標', '公費與穩定', '備考策略',
+        '價值觀與選校反差數', '關注標籤', '資料來源'
+      ];
+      const rows = [headers.map(csvCell).join(',')];
+      (records || []).forEach(r => {
+        const dt = new Date(Number(r.ts)).toLocaleString('zh-TW', { hour12: false });
+        const watch = getStudentWatchGroups(r).join('/');
+        const row = [
+          r.className, r.seat, r.name, dt, (Number(r.avgMs || 0) / 1000).toFixed(1), r.timeouts || 0,
+          schoolFullLabel(r.top4[0]), schoolFullLabel(r.top4[1]), schoolFullLabel(r.top4[2]), schoolFullLabel(r.top4[3]),
+          indLabelText('LANG', r.ind.LANG), indLabelText('DIST', r.ind.DIST), indLabelText('GOAL', r.ind.GOAL),
+          indLabelText('STAB', r.ind.STAB), indLabelText('RISK', r.ind.RISK),
+          (r.contrasts || []).length, watch, r.source || 'local'
+        ];
+        rows.push(row.map(csvCell).join(','));
+      });
+      return '\uFEFF' + rows.join('\r\n');
+    }
+
+    if (typeof module !== 'undefined' && module.exports) {
+      module.exports = {
+        INDICATORS, VALUE_QUESTIONS, SCHOOLS, SCHOOL_BY_ID,
+        computeIndicatorScores, draw21SchoolsForBracket, detectContrasts,
+        buildSubmissionRecord, encodeRecordToken, decodeAndVerifyToken,
+        parseBulkSubmissions, mergeRecords, getStudentWatchGroups, buildCsv
+      };
+      return;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. 瀏覽器狀態與兩階段（10 價值觀 + 20 校系淘汰）互動流程
+    // -------------------------------------------------------------------------
+    const state = {
+      settings: loadSettings(),
+      records: loadLocalRecords(),
+      identity: null,
+      qCounter: 0,           // 1..30
+      stage1Items: [],
+      stage1Answers: [],
+      indScores: null,
+      bracketPhase: '',      // 'PLAYIN' | 'R16' | 'QF' | 'SF' | 'FINAL'
+      roundPairs: [],
+      pairIdx: 0,
+      directSeeds11: [],
+      nextWinners: [],
+      matches: [],
+      qStartTime: 0,
+      timerId: null,
+      timedOutCurrent: false,
+      currentReport: null,
+      studentSubmitted: false,
+      teacherUnlocked: false,
+      activeWatchFilter: 'CONTRAST'
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function loadSettings() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_SETTINGS_KEY) || '{}');
+        return { gasUrl: p.gasUrl || EMBEDDED_GAS_URL || '', teacherPin: p.teacherPin || '2026', defaultClass: p.defaultClass || '' };
+      } catch (e) { return { gasUrl: EMBEDDED_GAS_URL || '', teacherPin: '2026', defaultClass: '' }; }
+    }
+    function saveSettings(next) { state.settings = next; try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(next)); } catch (e) {} }
+    function loadLocalRecords() { try { const a = JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function saveLocalRecords(list) { state.records = list; try { localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(list)); } catch (e) {} }
+
+    function showView(viewId) {
+      ['viewIntro', 'viewQuiz', 'viewReport', 'viewTeacher'].forEach(id => $(id).classList.toggle('hidden', id !== viewId));
+      const isTeacher = viewId === 'viewTeacher';
+      $('appContainer').classList.toggle('wide', isTeacher);
+      $('btnStudentHome').classList.toggle('hidden', !isTeacher);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+      const className = $('inpClass').value.trim();
+      const seat = Number($('inpSeat').value);
+      const name = $('inpName').value.trim();
+      const err = $('introError');
+      if (!className || !seat || seat < 1 || seat > 99 || !name) {
+        err.textContent = '請完整填寫班級、座號（1–99）與姓名！ / Please enter your class, seat (1–99), and name.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      state.identity = { className, seat, name };
+      state.qCounter = 1;
+      state.stage1Items = VALUE_QUESTIONS.map(q => {
+        const flip = Math.random() < 0.5;
+        return { ...q, dispA: flip ? q.optB : q.optA, dispB: flip ? q.optA : q.optB };
+      });
+      state.stage1Answers = [];
+      state.matches = [];
+      showView('viewQuiz');
+      renderCurrentStep();
+    }
+
+    function renderSchoolSide(side, s) {
+      const tier = TIER_META[s.tier];
+      const reg = REGION_META[s.region];
+      const tr = TRACK_META[s.track];
+      $(`badges${side}`).innerHTML =
+        `<span class="tag ${tier.cls}">${tier.label}</span>` +
+        `<span class="tag tag-neutral">${reg.label}</span>` +
+        `<span class="tag tag-neutral" style="color:${tr.color};">${tr.label}</span>`;
+      $(`school${side}Zh`).textContent = s.schoolZh;
+      $(`dept${side}Zh`).textContent = s.deptZh;
+      $(`school${side}En`).textContent = `${s.schoolEn} · ${s.deptEn}`;
+      $(`meta${side}`).textContent = `📌 ${s.route}｜${s.note}`;
+    }
+
+    function renderCurrentStep() {
+      clearTimer();
+      $('progressFill').style.width = ((state.qCounter / 30) * 100).toFixed(1) + '%';
+      $('quizIdentityLabel').textContent = `${state.identity.className}・${state.identity.seat}號 ${state.identity.name}`;
+      $('lastQReminder').classList.toggle('hidden', state.qCounter !== 30);
+
+      const badge = $('roundBadgeText');
+      if (state.qCounter <= 10) {
+        badge.classList.remove('stage2');
+        badge.textContent = `Stage 1 · Priorities ${state.qCounter}/10 · 選校指標 (${state.qCounter}/30)`;
+        $('stage1Box').classList.remove('hidden');
+        $('stage2Box').classList.add('hidden');
+        $('quizModeHint').textContent = 'Go with your gut · 純測選校價值觀';
+
+        const q = state.stage1Items[state.qCounter - 1];
+        $('vPromptEn').textContent = q.promptEn;
+        $('vPromptZh').textContent = q.promptZh;
+        $('valAEn').textContent = q.dispA.en;
+        $('valAZh').textContent = q.dispA.zh;
+        $('valBEn').textContent = q.dispB.en;
+        $('valBZh').textContent = q.dispB.zh;
+      } else {
+        badge.classList.add('stage2');
+        const phaseMap = { PLAYIN: 'Play-In 外卡資格賽', R16: 'R16 16強對決', QF: 'QF 8強賽', SF: 'SF 4強準決賽', FINAL: '🏆 Final 冠軍總決賽' };
+        badge.textContent = `Stage 2 · ${phaseMap[state.bracketPhase]} (${state.qCounter}/30)`;
+        $('stage1Box').classList.add('hidden');
+        $('stage2Box').classList.remove('hidden');
+        $('quizModeHint').textContent = 'Knockout Round · 單敗淘汰晉級';
+
+        const [sa, sb] = state.roundPairs[state.pairIdx];
+        renderSchoolSide('A', sa);
+        renderSchoolSide('B', sb);
+      }
+
+      state.qStartTime = performance.now();
+      state.timedOutCurrent = false;
+      updateTimerVisual(QUESTION_TIME_LIMIT_SEC * 1000);
+      state.timerId = setInterval(() => {
+        const remain = Math.max(0, QUESTION_TIME_LIMIT_SEC * 1000 - (performance.now() - state.qStartTime));
+        updateTimerVisual(remain);
+        if (remain <= 0 && !state.timedOutCurrent) {
+          state.timedOutCurrent = true;
+          $('urgeBanner').classList.add('show');
+          clearTimer();
+        }
+      }, 100);
+    }
+
+    function updateTimerVisual(remainMs) {
+      const sec = Math.ceil(remainMs / 1000);
+      const pct = Math.max(0, Math.min(100, (remainMs / (QUESTION_TIME_LIMIT_SEC * 1000)) * 100));
+      $('timerSec').textContent = sec;
+      $('timerBarFill').style.width = pct.toFixed(1) + '%';
+      const badge = $('timerBadge'), bar = $('timerBarFill');
+      badge.classList.remove('warn', 'urgent'); bar.classList.remove('warn', 'urgent');
+      if (sec <= 0) { badge.classList.add('urgent'); bar.classList.add('urgent'); }
+      else if (sec <= 3) { badge.classList.add('warn'); bar.classList.add('warn'); }
+      if (remainMs > 0) $('urgeBanner').classList.remove('show');
+    }
+
+    function clearTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+
+    function handleStage1Pick(side) {
+      clearTimer();
+      const q = state.stage1Items[state.qCounter - 1];
+      const chosenObj = side === 'A' ? q.dispA : q.dispB;
+      const ms = Math.round(performance.now() - state.qStartTime);
+      state.stage1Answers.push({ id: q.id, ind: q.ind, chosen: chosenObj.val, ms, to: ms > QUESTION_TIME_LIMIT_SEC * 1000 });
+      state.qCounter += 1;
+
+      if (state.qCounter === 11) {
+        // Compute Stage 1 profile and sample 21 schools from 112-school pool
+        state.indScores = computeIndicatorScores(state.stage1Answers);
+        const draw = draw21SchoolsForBracket(state.indScores);
+        state.bracketPhase = 'PLAYIN';
+        state.roundPairs = draw.playInPairs; // 5 matches -> 5 winners
+        state.directSeeds11 = draw.directSeeds11;
+        state.nextWinners = [];
+        state.pairIdx = 0;
+      }
+      renderCurrentStep();
+    }
+
+    function handleStage2Pick(side) {
+      clearTimer();
+      const [sa, sb] = state.roundPairs[state.pairIdx];
+      const winner = side === 'A' ? sa : sb;
+      const loser = side === 'A' ? sb : sa;
+      const ms = Math.round(performance.now() - state.qStartTime);
+
+      state.matches.push({ q: state.qCounter, phase: state.bracketPhase, aId: sa.id, bId: sb.id, winId: winner.id, loseId: loser.id, ms, to: ms > QUESTION_TIME_LIMIT_SEC * 1000 });
+      state.nextWinners.push(winner);
+      state.pairIdx += 1;
+      state.qCounter += 1;
+
+      if (state.qCounter > 30) {
+        finishQuiz();
+        return;
+      }
+
+      if (state.pairIdx >= state.roundPairs.length) {
+        let pool;
+        if (state.bracketPhase === 'PLAYIN') {
+          state.bracketPhase = 'R16';
+          pool = shuffleArray([...state.nextWinners, ...state.directSeeds11]); // 5 + 11 = 16
+        } else {
+          if (state.bracketPhase === 'R16') state.bracketPhase = 'QF';
+          else if (state.bracketPhase === 'QF') state.bracketPhase = 'SF';
+          else if (state.bracketPhase === 'SF') state.bracketPhase = 'FINAL';
+          pool = state.nextWinners;
+        }
+        const nextPairs = [];
+        for (let i = 0; i < pool.length; i += 2) {
+          const s1 = pool[i], s2 = pool[i + 1];
+          nextPairs.push(Math.random() < 0.5 ? [s1, s2] : [s2, s1]);
+        }
+        state.roundPairs = nextPairs;
+        state.nextWinners = [];
+        state.pairIdx = 0;
+      }
+      renderCurrentStep();
+    }
+
+    function finishQuiz() {
+      const record = buildSubmissionRecord(state.identity, state.stage1Answers, state.matches);
+      state.currentReport = record;
+      state.studentSubmitted = false;
+      const res = mergeRecords(state.records, [record]);
+      saveLocalRecords(res.merged);
+
+      resetSubmitUi();
+      renderStudentReport(record);
+      showView('viewReport');
+      submitToGasCloud(record, false);
+    }
+
+    function resetSubmitUi() {
+      $('submitCard').style.borderColor = 'var(--accent)';
+      $('submitActionReminder').className = 'notice-box notice-warn';
+      $('submitActionReminder').innerHTML = '⏳ <strong>Not submitted yet! / 尚未按下繳交鍵！</strong>請點擊下方按鈕完成送出並複製交回碼。Click below to submit &amp; copy.';
+      $('btnConfirmSubmit').textContent = '📤 確認繳交給老師（送出並複製交回碼） / Submit Result';
+      $('copyFeedback').textContent = '';
+    }
+
+    function markStudentSubmitted() {
+      state.studentSubmitted = true;
+      $('submitCard').style.borderColor = 'var(--ok)';
+      $('submitActionReminder').className = 'notice-box notice-ok';
+      $('submitActionReminder').innerHTML = '✅ <strong>Submitted &amp; Copied! / 已完成繳交並複製交回碼！</strong>若老師指定貼回 Classroom 或班群，請直接貼上送出。';
+      $('btnConfirmSubmit').textContent = '✅ 已繳交（可再次複製） / Submitted';
+    }
+
+    function renderStudentReport(record) {
+      const s1 = SCHOOL_BY_ID[record.top4[0]];
+      const s2 = SCHOOL_BY_ID[record.top4[1]];
+      $('reportStudentBadge').textContent = `${record.className}｜${record.seat}號 ${record.name}`;
+      $('reportHeadline').textContent = `Your #1 Match / 總冠軍校系：${s1.schoolZh} ${s1.deptZh}`;
+      $('reportSummaryText').textContent =
+        `Avg ${(record.avgMs / 1000).toFixed(1)}s per item · 5 pure priority indicators + 20 knockout rounds (${s1.schoolEn} · ${s1.deptEn}).`;
+
+      $('submissionTextOut').value =
+        `【高二校系探索V2交回】${record.className} ${record.seat}號 ${record.name}\n` +
+        `冠軍：${s1.schoolZh}${s1.deptZh}｜亞軍：${s2.schoolZh}${s2.deptZh}\n` +
+        `${record.token}`;
+
+      // 5 Pure Indicators
+      $('indicatorsContainer').innerHTML = IND_ORDER.map(k => {
+        const meta = INDICATORS[k];
+        const pair = (record.ind.raw && record.ind.raw[k]) || {};
+        const lc = Number(pair[meta.leftKey] || 0);
+        const rc = Number(pair[meta.rightKey] || 0);
+        const tot = lc + rc || 2;
+        const lPct = Math.round((lc / tot) * 100);
+        const rPct = 100 - lPct;
+        const status = record.ind[k] === meta.leftKey ? 'Left-Leaning 偏向左側' : (record.ind[k] === meta.rightKey ? 'Right-Leaning 偏向右側' : 'Balanced 雙向平衡');
+        return `
+          <div class="ind-row">
+            <div class="ind-title"><span>${escapeHtml(meta.title)}</span><span class="ind-pill">${status} (${lc}:${rc})</span></div>
+            <div class="spectrum-bar">
+              <div class="spectrum-left" style="width:${lPct}%;"></div>
+              <div class="spectrum-right" style="width:${rPct}%;"></div>
+            </div>
+            <div class="ind-ends">
+              <span style="color:#1a4b84;">${escapeHtml(meta.leftLabel)} ${lPct}%</span>
+              <span style="color:#d45531;">${rPct}% ${escapeHtml(meta.rightLabel)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Contrast Alert
+      const contrasts = record.contrasts || [];
+      $('contrastBox').innerHTML = contrasts.length
+        ? `<div class="notice-box notice-info" style="margin-bottom:0;"><strong>🔍 Contrast Check / 指標 vs. 真實校系「反差觀察」：</strong><ul style="margin:6px 0 0; padding-left:18px;">${contrasts.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul></div>`
+        : `<div class="notice-box notice-ok" style="margin-bottom:0;"><strong>✨ Strong Alignment / 一致性極高：</strong>你選出的冠軍校系與你前 10 題的選校價值觀非常吻合！Your top school aligns closely with your stated priorities.</div>`;
+
+      // Top 4 Podium
+      const podiumLabels = ['🏆 #1 Champion 總冠軍', '🥈 #2 Runner-Up 亞軍', '🥉 #3 Semifinalist 四強', '🏅 #4 Semifinalist 四強'];
+      $('podiumContainer').innerHTML = record.top4.map((id, i) => {
+        const s = SCHOOL_BY_ID[id];
+        const tier = TIER_META[s.tier];
+        const cls = i === 0 ? 'champion' : (i === 1 ? 'runner' : '');
+        return `
+          <div class="podium-card ${cls}">
+            <div style="font-size:12px; font-weight:800; color:var(--accent); margin-bottom:4px;">${podiumLabels[i]}</div>
+            <div style="font-weight:900; font-size:16px;">${escapeHtml(s.schoolZh)}</div>
+            <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">${escapeHtml(s.deptZh)}</div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:4px;">
+              <span class="tag ${tier.cls}">${tier.label}</span>
+              <span class="tag tag-neutral">${REGION_META[s.region].label}</span>
+            </div>
+            <div class="muted" style="font-size:12px;">${escapeHtml(s.route)}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Dynamic Admission Advisories
+      const topSchools = record.top4.map(id => SCHOOL_BY_ID[id]);
+      const advices = [];
+      if (topSchools.some(s => s.subTrack === 'ENG' && s.tier !== 'MIL')) {
+        advices.push({ title: '🗣️ 外語群英語類（15）主場進路', text: '維持英文閱讀寫作與專一（商概、數科）優勢，建議高二累積多益／GEPT 與雙語簡報競賽作品。' });
+      }
+      if (topSchools.some(s => s.subTrack === 'BUS' && s.tier !== 'MIL') || record.ind.LANG === 'TOOL') {
+        advices.push({ title: '📊 商管跨考／跨群採計提醒', text: '外語群與商管群「數學(B)」及「專一（商概、數科）」相同！跨考商管主要需補強專二（會計學、經濟學），或查詢甄選是否有外語群跨採名額。' });
+      }
+      if (topSchools.some(s => s.tier === 'MIL' && s.subTrack !== 'POL')) {
+        advices.push({ title: '🎖️ 國防大學／三軍官校／陸專提醒', text: '高職生可用「統測成績」報考軍事正期班或士官二專班，享公費與津貼，但須注意體檢、智力測驗(100分以上)及畢業服役年限規定。' });
+      }
+      if (topSchools.some(s => s.id === 'S109' || s.id === 'S110')) {
+        advices.push({ title: '🚓 中央警察大學（僅採學測！）', text: '警大不採計統測分數！想考外事或國境警察須跨考大學「學測」（乙組採國、英、數B、社）並通過體能與體檢複試。' });
+      }
+      if (topSchools.some(s => s.id === 'S111' || s.id === 'S112')) {
+        advices.push({ title: '🛡️ 臺灣警察專科學校（警專獨招）', text: '警專不看統測也不看學測，須參加 5 月警專獨立招生筆試（乙組：國英數B史地；甲組：國英數A物化），在學公費＋每月津貼約 2.1 萬。' });
+      }
+      $('admissionAdviceWrap').innerHTML = advices.map(a => `
+        <div class="card-soft" style="margin-bottom:8px;">
+          <div style="font-weight:800; color:var(--primary);">${escapeHtml(a.title)}</div>
+          <div style="font-size:13.5px;">${escapeHtml(a.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. GAS 雲端同步與老師工作台
+    // -------------------------------------------------------------------------
+    function hasGasRuntime() { return typeof google !== 'undefined' && google.script && google.script.run; }
+    function getActiveGasUrl() { return (state.settings.gasUrl || EMBEDDED_GAS_URL || '').trim(); }
+
+    function submitToGasCloud(record, isExplicit) {
+      const box = $('cloudSubmitStatus');
+      const retryBtn = $('btnRetryCloud');
+      retryBtn.classList.add('hidden');
+
+      if (hasGasRuntime()) {
+        box.className = 'notice-box notice-info';
+        box.textContent = isExplicit ? '☁️ Syncing to Google Sheet... / 正在寫入試算表...' : '☁️ Cloud ready — click Submit below / 正在預備雲端連線（請按下下方繳交鍵）...';
+        google.script.run
+          .withSuccessHandler(res => {
+            if (res && res.ok) {
+              box.className = 'notice-box notice-ok';
+              box.textContent = state.studentSubmitted ? '✅ Synced & Submitted! / 已成功傳送至試算表並完成繳交！' : '☁️ Cloud ready — click Submit below! / 試算表已就緒，請按下方「確認繳交給老師」按鈕完成繳交！';
+            } else {
+              box.className = 'notice-box notice-warn';
+              box.textContent = '⚠️ Cloud write warning — click Submit below to copy code! / 雲端寫入異常，請按下方繳交鍵複製代碼貼給老師！';
+              retryBtn.classList.remove('hidden');
+            }
+          })
+          .withFailureHandler(() => {
+            box.className = 'notice-box notice-warn';
+            box.textContent = '⚠️ Offline fallback — click Submit below to copy code! / 無法連線試算表，請按下方繳交鍵複製代碼貼給老師！';
+            retryBtn.classList.remove('hidden');
+          })
+          .submitStudentResult(record);
+        return;
+      }
+
+      const url = getActiveGasUrl();
+      if (!url) {
+        box.className = 'notice-box notice-info';
+        box.textContent = '📋 Offline Mode: Click "Submit Result" below to copy your result code! / 離線模式：請點擊下方「確認繳交給老師」按鈕複製交回訊息！';
+        return;
+      }
+
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'submit', record }) })
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.ok) {
+            box.className = 'notice-box notice-ok';
+            box.textContent = state.studentSubmitted ? '✅ 已成功傳送至試算表並完成繳交！' : '☁️ 已同步至試算表，請再按下下方「確認繳交」按鈕！';
+          } else throw new Error('err');
+        })
+        .catch(() => {
+          box.className = 'notice-box notice-warn';
+          box.textContent = '⚠️ 雲端傳送未成功，請點擊下方「確認繳交給老師」按鈕複製代碼貼給老師。';
+          retryBtn.classList.remove('hidden');
+        });
+    }
+
+    function openTeacherDashboard() {
+      if (state.teacherUnlocked) { refreshTeacherViews(); showView('viewTeacher'); return; }
+      $('inpPinCheck').value = '';
+      $('pinError').classList.add('hidden');
+      $('pinModal').classList.add('open');
+      setTimeout(() => $('inpPinCheck').focus(), 50);
+    }
+
+    function refreshTeacherViews() {
+      const list = state.records || [];
+      renderTeacherOverview(list);
+      renderTeacherWatchlist(list);
+      renderTeacherTable(list);
+      renderCatalogTable();
+      $('cfgGasUrl').value = state.settings.gasUrl || '';
+      $('cfgTeacherPin').value = state.settings.teacherPin || '2026';
+      $('cfgDefaultClass').value = state.settings.defaultClass || '';
+    }
+
+    function renderTeacherOverview(list) {
+      const total = list.length;
+      const avgSec = total ? (list.reduce((a, r) => a + Number(r.avgMs || 0), 0) / total / 1000).toFixed(1) : '0.0';
+      const contrastCnt = list.filter(r => getStudentWatchGroups(r).includes('CONTRAST')).length;
+      const milCnt = list.filter(r => getStudentWatchGroups(r).includes('MIL')).length;
+
+      $('teacherStatGrid').innerHTML = `
+        <div class="stat-tile"><div class="num">${total}</div><div class="lbl">已彙整學生人數</div></div>
+        <div class="stat-tile"><div class="num" style="color:var(--accent);">${contrastCnt}</div><div class="lbl">價值觀vs選校反差</div></div>
+        <div class="stat-tile"><div class="num" style="color:var(--mil);">${milCnt}</div><div class="lbl">軍警／公費關注人數</div></div>
+        <div class="stat-tile"><div class="num">${avgSec}s</div><div class="lbl">平均每題反應秒數</div></div>
+      `;
+
+      if (!total) {
+        $('classIndicatorsSummary').innerHTML = '<p class="muted">尚無資料</p>';
+        $('topSchoolsLeaderboard').innerHTML = '<p class="muted">尚無資料</p>';
+        return;
+      }
+
+      $('classIndicatorsSummary').innerHTML = IND_ORDER.map(k => {
+        const meta = INDICATORS[k];
+        let lSum = 0, rSum = 0;
+        list.forEach(r => {
+          const pair = (r.ind && r.ind.raw && r.ind.raw[k]) || {};
+          lSum += Number(pair[meta.leftKey] || 0);
+          rSum += Number(pair[meta.rightKey] || 0);
+        });
+        const tot = lSum + rSum || 1;
+        const lPct = Math.round((lSum / tot) * 100);
+        const rPct = 100 - lPct;
+        return `
+          <div class="ind-row">
+            <div class="ind-title"><span>${escapeHtml(meta.title)}</span><span>${lPct}% / ${rPct}%</span></div>
+            <div class="spectrum-bar">
+              <div class="spectrum-left" style="width:${lPct}%;"></div>
+              <div class="spectrum-right" style="width:${rPct}%;"></div>
+            </div>
+            <div class="ind-ends">
+              <span>${escapeHtml(meta.leftLabel.split(' ')[1])} ${lPct}%</span>
+              <span>${rPct}% ${escapeHtml(meta.rightLabel.split(' ')[1])}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const counts = {};
+      list.forEach(r => (r.top4 || []).forEach(id => { counts[id] = (counts[id] || 0) + 1; }));
+      const topSchools = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      $('topSchoolsLeaderboard').innerHTML = topSchools.map(([id, cnt]) => {
+        const s = SCHOOL_BY_ID[id];
+        const pct = Math.round((cnt / total) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-head"><span>${escapeHtml(s.schoolZh)} ${escapeHtml(s.deptZh)}</span><span>${cnt} 人 (${pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${TIER_META[s.tier].color};"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTeacherWatchlist(list) {
+      const f = state.activeWatchFilter;
+      const items = list.filter(r => getStudentWatchGroups(r).includes(f));
+      const box = $('watchlistContainer');
+      if (!items.length) { box.innerHTML = '<div class="card-soft muted">此分流目前無符合學生。</div>'; return; }
+      box.innerHTML = items.map(r => `
+        <div class="card-soft" style="margin-bottom:10px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+            <div>
+              <strong>${escapeHtml(r.className)} ${r.seat}號 ${escapeHtml(r.name)}</strong>
+              <span class="muted" style="margin-left:8px;">冠軍：${escapeHtml(schoolFullLabel(r.top4[0]))}</span>
+            </div>
+            <button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" data-inspect="${escapeHtml(makeStudentKey(r))}" type="button">明細</button>
+          </div>
+          ${(r.contrasts && r.contrasts.length) ? `<div style="font-size:12.5px; color:var(--accent); margin-top:4px;">⚡ ${escapeHtml(r.contrasts[0])}</div>` : `<div class="muted" style="font-size:12.5px; margin-top:4px;">四強：${escapeHtml(r.top4.map(schoolFullLabel).join('、'))}</div>`}
+        </div>
+      `).join('');
+    }
+
+    function renderTeacherTable(list) {
+      const q = ($('studentSearch').value || '').trim().toLowerCase();
+      const filtered = list.filter(r => !q || String(r.className).toLowerCase().includes(q) || String(r.seat).includes(q) || String(r.name).toLowerCase().includes(q));
+      $('studentCountLabel').textContent = `顯示 ${filtered.length} / 共 ${list.length} 筆紀錄`;
+      const tbody = $('studentTableBody');
+      if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; color:var(--ink-muted); padding:20px;">尚無符合資料</td></tr>'; return; }
+      tbody.innerHTML = filtered.map(r => {
+        const key = makeStudentKey(r);
+        return `
+          <tr>
+            <td>${escapeHtml(r.className)}</td>
+            <td>${r.seat}</td>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(schoolFullLabel(r.top4[0]))}</td>
+            <td>${escapeHtml(schoolFullLabel(r.top4[1]))}</td>
+            <td>${escapeHtml(indLabelText('LANG', r.ind.LANG))}</td>
+            <td>${escapeHtml(indLabelText('DIST', r.ind.DIST))}</td>
+            <td>${escapeHtml(indLabelText('GOAL', r.ind.GOAL))}</td>
+            <td>${escapeHtml(indLabelText('STAB', r.ind.STAB))}</td>
+            <td>${escapeHtml(indLabelText('RISK', r.ind.RISK))}</td>
+            <td>${(r.contrasts && r.contrasts.length) ? '<span style="color:var(--accent);font-weight:700;">有反差</span>' : '一致'}</td>
+            <td>${(Number(r.avgMs || 0)/1000).toFixed(1)}s (${r.timeouts || 0})</td>
+            <td>
+              <button class="btn btn-outline" style="padding:3px 8px; font-size:12px;" data-inspect="${escapeHtml(key)}" type="button">檢視</button>
+              <button class="btn btn-ghost" style="padding:3px 6px; font-size:12px; color:var(--danger);" data-del="${escapeHtml(key)}" type="button">刪</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCatalogTable() {
+      const q = ($('catalogSearch').value || '').trim().toLowerCase();
+      const items = SCHOOLS.filter(s => !q || s.schoolZh.toLowerCase().includes(q) || s.deptZh.toLowerCase().includes(q) || s.route.toLowerCase().includes(q) || REGION_META[s.region].label.includes(q));
+      $('catalogCountLabel').textContent = `顯示 ${items.length} / 總庫 ${SCHOOLS.length} 個校系`;
+      $('catalogTableBody').innerHTML = items.map(s => `
+        <tr>
+          <td>${s.id}</td>
+          <td><strong>${escapeHtml(s.schoolZh)}</strong></td>
+          <td>${escapeHtml(s.deptZh)}</td>
+          <td><span class="tag ${TIER_META[s.tier].cls}">${TIER_META[s.tier].label}</span></td>
+          <td>${TRACK_META[s.track].label}</td>
+          <td>${REGION_META[s.region].label}</td>
+          <td class="muted">${escapeHtml(s.route)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openStudentDetailModal(key) {
+      const r = state.records.find(x => makeStudentKey(x) === key);
+      if (!r) return;
+      $('modalTitle').textContent = `${r.className} ${r.seat}號 ${r.name}`;
+      const matchHtml = Array.isArray(r.matches) && r.matches.length
+        ? `<div class="table-wrap" style="max-height:220px; overflow-y:auto; margin-top:8px;"><table><thead><tr><th>場次</th><th>晉級校系</th><th>淘汰校系</th><th>秒數</th></tr></thead><tbody>${
+            r.matches.map(m => `<tr><td>#${m.q}</td><td><strong>${escapeHtml(schoolFullLabel(m.winId))}</strong></td><td class="muted">${escapeHtml(schoolFullLabel(m.loseId))}</td><td>${(m.ms/1000).toFixed(1)}s</td></tr>`).join('')
+          }</tbody></table></div>`
+        : '<p class="muted">此筆為代碼匯入紀錄，完整保留 5 指標與四強校系。</p>';
+
+      $('modalBody').innerHTML = `
+        <div class="card-soft" style="margin-bottom:10px;">
+          <div><strong>5 項純選校指標：</strong>英文(${indLabelText('LANG', r.ind.LANG)})｜距離(${indLabelText('DIST', r.ind.DIST)})｜目標(${indLabelText('GOAL', r.ind.GOAL)})｜公費(${indLabelText('STAB', r.ind.STAB)})｜備考(${indLabelText('RISK', r.ind.RISK)})</div>
+          <div style="margin-top:6px;"><strong>四強校系：</strong>${r.top4.map((id, i) => `${i+1}. ${escapeHtml(schoolFullLabel(id))}`).join(' ／ ')}</div>
+          ${(r.contrasts && r.contrasts.length) ? `<div style="margin-top:6px; color:var(--accent);"><strong>反差觀察：</strong>${escapeHtml(r.contrasts.join(' '))}</div>` : ''}
+        </div>
+        <h3>20 場真實校系對決紀錄</h3>
+        ${matchHtml}
+      `;
+      $('detailModal').classList.add('open');
+    }
+
+    function handleBulkImport() {
+      const text = $('bulkImportText').value;
+      const box = $('importReportBox');
+      if (!text.trim()) { box.innerHTML = '<div class="notice-box notice-warn">請先貼入交回文字！</div>'; return; }
+      const parsed = parseBulkSubmissions(text);
+      if (!parsed.totalFound) { box.innerHTML = '<div class="notice-box notice-danger">未偵測到有效的 <code>[[AESCHOOL_V2|...|...]]</code> 代碼！</div>'; return; }
+      const merged = mergeRecords(state.records, parsed.records);
+      saveLocalRecords(merged.merged);
+      refreshTeacherViews();
+      const errHtml = parsed.errors.length ? `<div class="notice-box notice-danger" style="margin-top:8px;">⚠️ 略過 ${parsed.errors.length} 筆毀損代碼。</div>` : '';
+      box.innerHTML = `<div class="notice-box notice-ok">✅ 解析完成！偵測 ${parsed.totalFound} 筆（批次內去重 ${parsed.duplicateInBatch}）→ 新增 ${merged.added}、更新 ${merged.updated}、略過較舊 ${merged.skippedOlder}，總計 ${merged.merged.length} 人。</div>${errHtml}`;
+    }
+
+    function loadDemoSamples() {
+      const now = Date.now();
+      const demos = [
+        { className: '應英二甲', seat: 2, name: '林小晴', ts: now - 40000, ind: { LANG: 'PURE', DIST: 'FAR', GOAL: 'ACAD', STAB: 'FREE', RISK: 'SAFE', raw: { LANG: { PURE: 2, TOOL: 0 }, DIST: { NEAR: 0, FAR: 2 }, GOAL: { JOB: 0, ACAD: 2 }, STAB: { STABLE: 0, FREE: 2 }, RISK: { SAFE: 2, ADV: 0 } } }, top4: ['S085', 'S001', 'S005', 'S059'], timeouts: 0, avgMs: 3600 },
+        { className: '應英二甲', seat: 5, name: '陳冠宇', ts: now - 30000, ind: { LANG: 'TOOL', DIST: 'NEAR', GOAL: 'JOB', STAB: 'FREE', RISK: 'ADV', raw: { LANG: { PURE: 0, TOOL: 2 }, DIST: { NEAR: 2, FAR: 0 }, GOAL: { JOB: 2, ACAD: 0 }, STAB: { STABLE: 0, FREE: 2 }, RISK: { SAFE: 0, ADV: 2 } } }, top4: ['S010', 'S051', 'S024', 'S016'], timeouts: 1, avgMs: 4700 },
+        { className: '應英二甲', seat: 14, name: '張子謙', ts: now - 20000, ind: { LANG: 'TOOL', DIST: 'FAR', GOAL: 'JOB', STAB: 'FREE', RISK: 'SAFE', raw: { LANG: { PURE: 0, TOOL: 2 }, DIST: { NEAR: 0, FAR: 2 }, GOAL: { JOB: 2, ACAD: 0 }, STAB: { STABLE: 0, FREE: 2 }, RISK: { SAFE: 2, ADV: 0 } } }, top4: ['S109', 'S098', 'S111', 'S005'], timeouts: 0, avgMs: 3100 }
+      ].map(s => {
+        const contrasts = detectContrasts(s.ind, SCHOOL_BY_ID[s.top4[0]], s.top4);
+        const full = { ...s, v: 2, contrasts, source: 'demo' };
+        return { ...full, token: encodeRecordToken(full) };
+      });
+
+      const res = mergeRecords(state.records, demos);
+      saveLocalRecords(res.merged);
+      refreshTeacherViews();
+      $('importReportBox').innerHTML = `<div class="notice-box notice-info">🧪 已載入 ${demos.length} 筆示範資料（新增 ${res.added} 筆，含「反差觀察」案例）。</div>`;
+    }
+
+    function syncFromGasPull() {
+      const box = $('importReportBox');
+      const pin = state.settings.teacherPin || '2026';
+      if (hasGasRuntime()) {
+        box.innerHTML = '<div class="notice-box notice-info">☁️ 正在從 GAS 讀取全班資料...</div>';
+        google.script.run.withSuccessHandler(handlePull).withFailureHandler(e => { box.innerHTML = `<div class="notice-box notice-danger">${escapeHtml(e.message || e)}</div>`; }).fetchAllResultsForTeacher(pin);
+        return;
+      }
+      const url = getActiveGasUrl();
+      if (!url) { box.innerHTML = '<div class="notice-box notice-warn">請先於「⚙️ GAS 雲端與設定」填入 Web App URL！</div>'; return; }
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'fetchAll', pin }) })
+        .then(r => r.json()).then(handlePull).catch(e => { box.innerHTML = `<div class="notice-box notice-danger">${escapeHtml(e.message)}</div>`; });
+
+      function handlePull(res) {
+        if (!res || !res.ok) { box.innerHTML = `<div class="notice-box notice-danger">${escapeHtml((res && res.error) || '讀取失敗')}</div>`; return; }
+        const merged = mergeRecords(state.records, (res.records || []).map(r => ({ ...r, source: 'gas' })));
+        saveLocalRecords(merged.merged);
+        refreshTeacherViews();
+        box.innerHTML = `<div class="notice-box notice-ok">☁️ 已拉取 ${(res.records || []).length} 筆（新增 ${merged.added}、更新 ${merged.updated}）！</div>`;
+      }
+    }
+
+    function syncToGasPush() {
+      const box = $('importReportBox');
+      const pin = state.settings.teacherPin || '2026';
+      if (!state.records.length) { box.innerHTML = '<div class="notice-box notice-warn">無本機紀錄可寫回。</div>'; return; }
+      if (hasGasRuntime()) {
+        google.script.run.withSuccessHandler(res => {
+          box.innerHTML = res && res.ok ? `<div class="notice-box notice-ok">✅ 已同步 ${res.count} 筆至 GAS！</div>` : `<div class="notice-box notice-danger">${escapeHtml(res && res.error)}</div>`;
+        }).batchUpsertFromTeacher(pin, state.records);
+        return;
+      }
+      const url = getActiveGasUrl();
+      if (!url) { box.innerHTML = '<div class="notice-box notice-warn">請先填入 GAS Web App URL！</div>'; return; }
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'batchSync', pin, records: state.records }) })
+        .then(r => r.json()).then(res => {
+          box.innerHTML = res && res.ok ? `<div class="notice-box notice-ok">✅ 已同步 ${res.count} 筆至 GAS！</div>` : `<div class="notice-box notice-danger">${escapeHtml(res && res.error)}</div>`;
+        });
+    }
+
+    function exportCsvFile() {
+      if (!state.records.length) { alert('目前無紀錄可匯出！'); return; }
+      const blob = new Blob([buildCsv(state.records)], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `AE_School_Compass112_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    function initEvents() {
+      if (state.settings.defaultClass) $('inpClass').value = state.settings.defaultClass;
+
+      $('btnStartQuiz').addEventListener('click', startQuiz);
+      $('btnValA').addEventListener('click', () => handleStage1Pick('A'));
+      $('btnValB').addEventListener('click', () => handleStage1Pick('B'));
+      $('btnSchA').addEventListener('click', () => handleStage2Pick('A'));
+      $('btnSchB').addEventListener('click', () => handleStage2Pick('B'));
+
+      $('btnConfirmSubmit').addEventListener('click', () => {
+        const txt = $('submissionTextOut').value;
+        markStudentSubmitted();
+        if (state.currentReport) submitToGasCloud(state.currentReport, true);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => { $('copyFeedback').textContent = '✅ 已確認繳交並複製交回訊息！'; }).catch(() => fallbackCopy());
+        } else fallbackCopy();
+      });
+
+      function fallbackCopy() { $('submissionTextOut').select(); document.execCommand('copy'); $('copyFeedback').textContent = '✅ 已確認繳交並選取複製！'; }
+      $('btnRetryCloud').addEventListener('click', () => { if (state.currentReport) submitToGasCloud(state.currentReport, true); });
+      $('btnRetakeQuiz').addEventListener('click', () => { if (confirm('確定要重新探索並抽取新一輪校系嗎？')) showView('viewIntro'); });
+      $('btnStudentHome').addEventListener('click', () => showView(state.currentReport ? 'viewReport' : 'viewIntro'));
+
+      let tapCnt = 0, tapTimer = null;
+      $('brandPill').addEventListener('click', () => {
+        tapCnt += 1; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCnt = 0; }, 2200);
+        if (tapCnt >= 5) { tapCnt = 0; openTeacherDashboard(); }
+      });
+      document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && (e.key === 'T' || e.key === 't')) { e.preventDefault(); openTeacherDashboard(); } });
+
+      if (new URLSearchParams(window.location.search).get('mode') === 'teacher') openTeacherDashboard();
+      else if (typeof google !== 'undefined' && google.script && google.script.url) {
+        google.script.url.getLocation(loc => { if (loc && loc.parameter && loc.parameter.mode === 'teacher') openTeacherDashboard(); });
+      }
+
+      $('btnCancelPin').addEventListener('click', () => $('pinModal').classList.remove('open'));
+      const checkPin = () => {
+        if ($('inpPinCheck').value.trim() === (state.settings.teacherPin || '2026')) {
+          state.teacherUnlocked = true; $('pinModal').classList.remove('open'); refreshTeacherViews(); showView('viewTeacher');
+        } else { $('pinError').textContent = 'PIN 碼不正確。'; $('pinError').classList.remove('hidden'); }
+      };
+      $('btnConfirmPin').addEventListener('click', checkPin);
+      $('inpPinCheck').addEventListener('keydown', e => { if (e.key === 'Enter') checkPin(); });
+
+      $('teacherTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn'); if (!btn) return;
+        $('teacherTabs').querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.teacher-pane').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + btn.dataset.tab));
+      });
+      $('watchFilterTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn'); if (!btn) return;
+        state.activeWatchFilter = btn.dataset.watch;
+        $('watchFilterTabs').querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderTeacherWatchlist(state.records);
+      });
+
+      $('btnParseImport').addEventListener('click', handleBulkImport);
+      $('btnSyncGasPull').addEventListener('click', syncFromGasPull);
+      $('btnSyncGasPush').addEventListener('click', syncToGasPush);
+      $('btnExportCsv').addEventListener('click', exportCsvFile);
+      $('btnLoadDemoData').addEventListener('click', loadDemoSamples);
+      $('btnClearLocal').addEventListener('click', () => { if (confirm('確定清空本機紀錄？')) { saveLocalRecords([]); refreshTeacherViews(); } });
+      $('studentSearch').addEventListener('input', () => renderTeacherTable(state.records));
+      $('catalogSearch').addEventListener('input', renderCatalogTable);
+
+      document.body.addEventListener('click', e => {
+        const insp = e.target.closest('[data-inspect]'); if (insp) { openStudentDetailModal(insp.dataset.inspect); return; }
+        const del = e.target.closest('[data-del]');
+        if (del && confirm('確定刪除此筆紀錄？')) { saveLocalRecords(state.records.filter(r => makeStudentKey(r) !== del.dataset.del)); refreshTeacherViews(); }
+      });
+
+      $('btnCloseModal').addEventListener('click', () => $('detailModal').classList.remove('open'));
+      $('detailModal').addEventListener('click', e => { if (e.target === $('detailModal')) $('detailModal').classList.remove('open'); });
+      $('btnSaveSettings').addEventListener('click', () => {
+        saveSettings({ gasUrl: $('cfgGasUrl').value.trim(), teacherPin: $('cfgTeacherPin').value.trim() || '2026', defaultClass: $('cfgDefaultClass').value.trim() });
+        $('settingsStatus').textContent = '✅ 已儲存設定！';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initEvents);
+  })(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+</body>
+</html>
